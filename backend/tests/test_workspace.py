@@ -6,13 +6,15 @@ from unittest.mock import AsyncMock, patch
 from agentscope.message import TextBlock
 from agentscope.model import ChatResponse
 from sqlalchemy import func, select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from werkzeug.security import check_password_hash
 
 from agent.chat import reply_to_conversation
 from agent.config import create_model
 from database.models import Conversation, DigestRecord, Message, User
-from database.store import init_schema
+from database.service import ServiceError, WorkspaceService
+from database.store import get_session, init_schema
 from main import create_app
 
 TEST_CONFIG = {
@@ -210,6 +212,96 @@ class WorkspaceTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 503)
         self.assertEqual(self.client.get(f"/api/conversations/{id}").json["messages"], [])
+
+    def test_service_works_without_request_context_and_enforces_ownership(self):
+        with Session(self.app.extensions["sight_engine"]) as db:
+            service = WorkspaceService(db)
+            profile = service.get_agent(self.user_id, self.agent["id"])
+            self.assertIsInstance(profile, dict)
+            self.assertNotIn("password_hash", service.get_user(self.user_id))
+            with self.assertRaises(ServiceError) as caught:
+                service.get_agent("another-user", self.agent["id"])
+            self.assertEqual(caught.exception.code, "not_found")
+
+    def test_inference_runs_without_database_transaction(self):
+        id = self.new_chat()
+
+        async def reply(*args):
+            self.assertFalse(get_session().in_transaction())
+            return "回复"
+
+        async def digest(*args):
+            self.assertFalse(get_session().in_transaction())
+            return {"overview": "摘要", "articles": [], "demo": True}
+
+        with patch("api.workspace.reply_to_conversation", side_effect=reply):
+            self.assertEqual(
+                call(
+                    self.client, "POST", f"/api/conversations/{id}/messages", {"content": "问题"}
+                ).status_code,
+                201,
+            )
+        with patch("api.rss.generate_digest", side_effect=digest):
+            self.assertEqual(
+                call(self.client, "POST", "/api/digests", {"demo": True}).status_code, 200
+            )
+
+    def test_prepared_turn_bounds_history_and_uses_snapshot(self):
+        id = self.new_chat()
+        with Session(self.app.extensions["sight_engine"]) as db:
+            row = db.get(Conversation, id)
+            row.revision = 24
+            for position in range(1, 25):
+                db.add(
+                    Message(
+                        conversation_id=id,
+                        position=position,
+                        role="user" if position % 2 else "assistant",
+                        content=str(position) + "x" * 2998,
+                    )
+                )
+            db.commit()
+            service = WorkspaceService(db)
+            turn = service.prepare_turn(self.user_id, id)
+            self.assertFalse(db.in_transaction())
+            self.assertLessEqual(len(turn.history), 20)
+            self.assertLessEqual(sum(len(msg["content"]) for msg in turn.history), 24000)
+            self.assertEqual(turn.history[0]["role"], "user")
+            self.assertTrue(turn.history[-1]["content"].startswith("24"))
+            self.assertEqual(turn.profile["model"], self.agent["model"])
+
+    def test_deleted_conversation_rejects_late_reply(self):
+        id = self.new_chat()
+
+        async def delete_during_inference(*args):
+            with Session(self.app.extensions["sight_engine"]) as db:
+                WorkspaceService(db).remove_conversation(self.user_id, id)
+            return "迟到的回复"
+
+        with patch("api.workspace.reply_to_conversation", side_effect=delete_during_inference):
+            response = call(
+                self.client, "POST", f"/api/conversations/{id}/messages", {"content": "问题"}
+            )
+        self.assertEqual(response.status_code, 409)
+        with Session(self.app.extensions["sight_engine"]) as db:
+            self.assertEqual(db.scalar(select(func.count()).select_from(Message)), 0)
+
+    def test_message_write_failure_rolls_back_revision(self):
+        id = self.new_chat()
+        with (
+            patch("api.workspace.reply_to_conversation", new=AsyncMock(return_value="回复")),
+            patch(
+                "database.service.Session.add_all", side_effect=SQLAlchemyError("private detail")
+            ),
+        ):
+            response = call(
+                self.client, "POST", f"/api/conversations/{id}/messages", {"content": "问题"}
+            )
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn("private detail", response.get_data(as_text=True))
+        with Session(self.app.extensions["sight_engine"]) as db:
+            self.assertEqual(db.get(Conversation, id).revision, 0)
+            self.assertEqual(db.scalar(select(func.count()).select_from(Message)), 0)
 
     def test_concurrent_chat_change_is_rejected(self):
         id = self.new_chat()

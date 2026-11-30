@@ -1,6 +1,29 @@
 # 数据库
 
-先建立对象模型，再使用
+`service.py` 提供业务服务，`models.py` 定义六张业务表，`store.py` 管理引擎与请求会话。
+
+## 业务服务接口
+
+`WorkspaceService(Session)` 接受注入的 SQLAlchemy Session，可在没有 Flask
+请求上下文时调用；`get_service()` 是 API 的请求级装配入口。服务负责归属校验、
+数量限制、密码哈希、查询和事务，返回普通数据，不向 API 暴露 ORM 对象。
+输入格式由 API 校验，订阅地址由 Agent 的 `normalize_url` 规范化后传入服务。
+
+| 接口组 | 服务方法 |
+| --- | --- |
+| 用户 | `get_user`、`register_user`、`authenticate` |
+| Agent | `list_agents`、`get_agent`、`create_agent`、`update_agent`、`remove_agent` |
+| 会话 | `list_conversations`、`create_conversation`、`conversation_detail`、`remove_conversation` |
+| 对话轮次 | `prepare_turn`、`save_turn` |
+| 订阅 | `list_sources`、`create_source`、`remove_source` |
+| 阅读记录 | `save_digest`、`list_digests`、`digest_detail`、`remove_digest` |
+| 事务边界 | `release_for_inference` |
+
+`prepare_turn` 返回包含会话 ID、用户 ID、版本、标题、模型配置与文本历史的
+`PreparedTurn`，并结束读取事务。模型成功后，`save_turn` 检查版本并原子保存两条
+消息；会话删除或版本变化均抛出 `conflict`。`ServiceError.code` 包括
+`not_found`、`conflict`、`limit`、`invalid_credentials`，由 API 装配层转换为 HTTP
+状态。其他 SQLAlchemy 错误由 `store.py` 的应用错误处理器回滚并返回 503。
 
 # 数据库要存哪些东西
 

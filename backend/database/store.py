@@ -13,6 +13,12 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from database.models import Base
+from database.service import WorkspaceService
+
+
+def get_service() -> WorkspaceService:
+    """为 API 注入当前请求的业务服务；数据库会话不暴露给 API。"""
+    return WorkspaceService(get_session())
 
 
 def get_session() -> Session:

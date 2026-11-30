@@ -9,6 +9,7 @@ from werkzeug.exceptions import HTTPException
 from api.accounts import init_accounts
 from api.rss import rss_api
 from api.workspace import workspace_api
+from database.service import ServiceError
 from database.store import init_store
 from db import get_connection
 
@@ -42,6 +43,11 @@ def create_app(test_config: dict | None = None) -> Flask:
     init_accounts(app)
     app.register_blueprint(rss_api)
     app.register_blueprint(workspace_api)
+
+    @app.errorhandler(ServiceError)
+    def service_error(error):
+        status = {"not_found": 404, "conflict": 409, "limit": 400, "invalid_credentials": 401}
+        return jsonify(message=str(error)), status[error.code]
 
     @app.errorhandler(HTTPException)
     def http_error(error):

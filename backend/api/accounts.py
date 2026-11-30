@@ -4,12 +4,8 @@ from functools import wraps
 from hmac import compare_digest
 
 from flask import Blueprint, abort, current_app, g, jsonify, request, session
-from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
-from werkzeug.security import check_password_hash, generate_password_hash
 
-from database.models import AgentProfile, User
-from database.store import get_session
+from database.store import get_service
 
 accounts_api = Blueprint("accounts", __name__)
 
@@ -38,13 +34,6 @@ def login_required(func):
     return wrapped
 
 
-def owned(model, id):
-    row = get_session().scalar(select(model).where(model.id == id, model.user_id == g.user.id))
-    if row is None:
-        abort(404, description="记录不存在")
-    return row
-
-
 def csrf_token() -> str:
     if "csrf_token" not in session:
         session["csrf_token"] = secrets.token_hex(24)
@@ -53,8 +42,8 @@ def csrf_token() -> str:
 
 def login_user(user) -> dict:
     session.clear()
-    session["user_id"] = user.id
-    return {"user": user.public(), "csrf_token": csrf_token()}
+    session["user_id"] = user["id"]
+    return {"user": user, "csrf_token": csrf_token()}
 
 
 def init_accounts(app):
@@ -63,7 +52,7 @@ def init_accounts(app):
         g.user = None
         user_id = session.get("user_id")
         if user_id:
-            g.user = get_session().get(User, user_id)
+            g.user = get_service().get_user(user_id)
             if g.user is None:
                 session.clear()
         if request.method in {"POST", "PUT", "PATCH", "DELETE"} and (
@@ -82,7 +71,7 @@ def init_accounts(app):
 
 @accounts_api.get("/api/auth/me")
 def me():
-    return jsonify(user=g.user.public() if g.user else None, csrf_token=csrf_token())
+    return jsonify(user=g.user if g.user else None, csrf_token=csrf_token())
 
 
 @accounts_api.post("/api/auth/register")
@@ -94,23 +83,9 @@ def register():
     password = data.get("password")
     if not isinstance(password, str) or not 8 <= len(password) <= 128:
         abort(400, description="密码长度须为 8–128 个字符")
-    db = get_session()
-    user = User(username=username, password_hash=generate_password_hash(password))
-    db.add(user)
-    try:
-        db.flush()
-        db.add(
-            AgentProfile(
-                user_id=user.id,
-                name="资讯助手",
-                provider=current_app.config["SIGHT_PROVIDER"],
-                model=current_app.config["SIGHT_MODEL"],
-            )
-        )
-        db.commit()
-    except IntegrityError:
-        db.rollback()
-        abort(409, description="用户名已存在")
+    user = get_service().register_user(
+        username, password, current_app.config["SIGHT_PROVIDER"], current_app.config["SIGHT_MODEL"]
+    )
     return jsonify(login_user(user)), 201
 
 
@@ -121,9 +96,7 @@ def login():
     password = data.get("password")
     if not isinstance(password, str) or len(password) > 128:
         abort(400, description="请输入有效密码")
-    user = get_session().scalar(select(User).where(User.username == username))
-    if user is None or not check_password_hash(user.password_hash, password):
-        abort(401, description="用户名或密码错误")
+    user = get_service().authenticate(username, password)
     return jsonify(login_user(user))
 
 

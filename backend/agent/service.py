@@ -15,6 +15,10 @@ logger = logging.getLogger(__name__)
 
 
 async def generate_digest(urls: list[str], limit: int, mode: str, demo: bool, config: dict) -> dict:
+    """API 调用接口：输入已校验的采集参数，返回可序列化清单，不访问数据库。
+
+    全部源失败抛出 FeedError；部分源或 AI 失败在结果 warnings 中反馈。
+    """
     sources, articles, warnings = [], [], []
     if demo:
         name, collected = parse_feed(

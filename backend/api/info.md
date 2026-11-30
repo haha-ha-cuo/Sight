@@ -2,6 +2,16 @@
 
 `rss.py` 使用 Flask Blueprint 注册到 `main.py`。
 
+API 只处理 HTTP 输入、登录会话、CSRF、模块调用及响应。通过
+`database.store.get_service()` 获得当前请求的 `WorkspaceService`，不直接查询
+ORM 模型或提交事务。服务返回普通字典、列表或 `PreparedTurn`，业务异常
+`ServiceError` 由应用统一转换为 400、401、404、409。
+
+摘要调用顺序为 `get_agent`（可选）→ `release_for_inference`（登录时）→
+`agent.service.generate_digest` → `save_digest`（登录时）。对话调用顺序为
+`prepare_turn` → `agent.chat.reply_to_conversation` → `save_turn`；后两步只在
+前一步成功后执行。Agent 不访问数据库，数据库服务不调用 Agent。
+
 | 接口 | 用途 |
 | --- | --- |
 | `GET /api/health` | 应用健康检查，无需数据库 |

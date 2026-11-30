@@ -6,9 +6,7 @@ from werkzeug.exceptions import BadRequest, UnsupportedMediaType
 from agent.config import PROVIDER_KEYS, ai_available
 from agent.service import generate_digest
 from agent.tools import PRESET_SOURCES, FeedError, normalize_url
-from api.accounts import owned
-from database.models import AgentProfile, DigestRecord
-from database.store import get_session
+from database.store import get_service
 
 rss_api = Blueprint("rss", __name__)
 
@@ -63,11 +61,11 @@ def create_digest():
             return jsonify(message="请先登录后选择自己的 Agent"), 401
         if not isinstance(data["agent_id"], str):
             return jsonify(message="agent_id 必须是字符串"), 400
-        profile = owned(AgentProfile, data["agent_id"])
+        profile = get_service().get_agent(g.user["id"], data["agent_id"])
         config.update(
-            SIGHT_PROVIDER=profile.provider,
-            SIGHT_MODEL=profile.model,
-            SIGHT_INSTRUCTIONS=profile.system_prompt,
+            SIGHT_PROVIDER=profile["provider"],
+            SIGHT_MODEL=profile["model"],
+            SIGHT_INSTRUCTIONS=profile["system_prompt"],
         )
     if mode == "ai" and not ai_available(config):
         key = PROVIDER_KEYS.get(config["SIGHT_PROVIDER"])
@@ -77,17 +75,13 @@ def create_digest():
             else "SIGHT_PROVIDER 仅支持 deepseek 或 dashscope"
         )
         return jsonify(message=message), 503
-    user_id = g.user.id if g.user else None
+    user_id = g.user["id"] if g.user else None
     if user_id:
-        get_session().commit()
+        get_service().release_for_inference()
     try:
         result = asyncio.run(generate_digest(urls, limit, mode, demo, config))
     except FeedError as exc:
         return jsonify(message=str(exc)), 502
     if user_id:
-        db = get_session()
-        record = DigestRecord(user_id=user_id, overview=result["overview"], payload=result)
-        db.add(record)
-        db.commit()
-        result = {**result, "id": record.id}
+        result = get_service().save_digest(user_id, result)
     return jsonify(result)

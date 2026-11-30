@@ -11,6 +11,10 @@ from agent.config import create_model
 async def reply_to_conversation(
     config: dict, profile: dict, history: list[dict], content: str
 ) -> str:
+    """API 调用接口：输入配置快照及有界文本历史，返回回复或抛出推理异常。
+
+    不读取会话表、不保存消息；事务由调用方通过 database Service 完成。
+    """
     settings = {**config, "SIGHT_PROVIDER": profile["provider"], "SIGHT_MODEL": profile["model"]}
     agent = Agent(
         name="SightChat",
