@@ -14,13 +14,18 @@ Sight/
 │   ├── package.json
 │   └── package-lock.json     # 前端依赖锁文件
 ├── backend/
-│   ├── main.py               # Flask 入口、配置及健康检查接口
-│   ├── agent/                # AgentScope 2.x 配置、采集工具、对象模型和编排
-│   ├── api/rss.py            # RSS 配置与摘要接口
-│   ├── tests/                # RSS、API 与 Agent 工具调用测试
+│   ├── main.py               # Flask 应用工厂与模块装配
+│   ├── module_user/          # 用户
+│   ├── module_agent/         # 智能体配置
+│   ├── module_source/        # 订阅源与采集解析
+│   ├── module_conversation/  # 会话与配置快照
+│   ├── module_task/          # 生成任务契约
+│   ├── module_article/       # 文章对象
+│   ├── module_message/       # 对话消息
+│   ├── module_digest/        # 筛选清单与摘要编排
+│   ├── module_digest_item/   # 清单条目契约
+│   ├── moudles_common/       # 公共请求、存储与模型支持
 │   ├── Makefile              # format / lint / test / check
-│   ├── database/             # 业务对象模型与 SQLAlchemy 存储
-│   ├── db.py                 # MySQL 健康检查连接方法
 │   ├── .env.example          # 本地环境变量示例
 │   ├── .python-version       # 默认 Python 3.12
 │   ├── pyproject.toml        # Python 项目和依赖声明
@@ -29,6 +34,8 @@ Sight/
 ├── scripts/                  # 数据库初始化脚本
 └── docs/                     # 项目文档
 ```
+
+各模块包含 `src/`、`test/` 和公共入口 `__init__.py`；内部按 `controller/`、`service/`、`convert/` 与 `model.py` 分工。开发约定见 [backend/AGENTS.md](backend/AGENTS.md)。
 
 ## 环境要求
 
@@ -109,7 +116,7 @@ AI 摘要基于订阅中提供的标题和摘要，不抓取文章全文；失�
 uv run --project backend python scripts/init_db.py
 ```
 
-脚本可重复执行，创建缺少的数据库和 6 张业务表，保留已有数据。详见 [脚本说明](scripts/README.md) 与 [对象模型说明](backend/database/info.md)。如需手动建库，可使用：
+脚本可重复执行，创建缺少的数据库和 6 张业务表，保留已有数据。详见 [脚本说明](scripts/README.md) 与 [对象模型说明](backend/moudles_common/info.md)。如需手动建库，可使用：
 
 ```bash
 mysql -u root -p
@@ -151,7 +158,7 @@ uv run python -c "import flask, pymysql; print('依赖安装正常')"
 uv run ruff format .
 uv run ruff format --check .
 uv run ruff check .
-uv run python -m unittest discover -s tests -v
+uv run python -m unittest discover -s . -v
 
 # macOS / Linux 也可在 backend/ 下一次完成上述只读检查
 make check

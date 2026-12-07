@@ -1,23 +1,16 @@
-# 构想
+# 后端实现说明
 
-## 第一阶段
+后端按类图划分九个业务模块：用户、智能体配置、订阅源、会话、生成任务、文章、对话消息、筛选清单和清单条目。公共资源与独立过程由 `moudles_common` 提供。
 
-用rss建立快速模型，整体流程如下：<br>
+每个模块包含 `__init__.py`、`src/`、`test/`。内部 controller 处理 HTTP，service 承担业务与事务，convert 将 DO 转为公开 VO，model 定义数据。跨模块调用只通过根 `__init__.py`，目录与完整约定见 [AGENTS.md](AGENTS.md)。
 
-1、先编写agent，包含agent配置以及tools，实现对rss摘要抓取
+## 当前实现
 
-2、编写后端路由
-
-3、前端简单设计加展示
-
-## 已实现的原型
-
-- `agent/tools.py`：HTTP 采集 RSS/Atom、纯文本清理、链接去重与 `FunctionTool` 只读工具。
-- `agent/models.py`：RSS 请求内的文章对象和 AI 摘要结构。
-- `agent/config.py`：AgentScope **2.x** `Agent` 工厂；通过 `SIGHT_PROVIDER` 选择 DeepSeek 官方或百炼。
-- `agent/service.py`：并发采集、部分失败处理、可选 AI 摘要；每次请求创建独立 Agent。`agent/chat.py` 根据保存的普通文本历史恢复对话上下文。
-- `api/rss.py`、`api/accounts.py`、`api/workspace.py`：RSS、注册登录和个人工作台接口。
-- `database/models.py`、`database/store.py`：对象模型、MySQL 存储与初始化；根目录脚本见 `scripts/init_db.py`。
+- `module_source`：订阅保存、RSS/Atom 采集解析、地址校验与只读工具。
+- `module_digest`：并发汇总、去重、可选 AI 摘要、失败回退和清单保存。
+- `module_user`、`module_agent`、`module_conversation`、`module_message`：用户认证、配置管理、会话快照、消息对与并发事务。
+- `module_article`、`module_task`、`module_digest_item`：文章构造、任务快照与状态迁移、条目快照契约；独立持久化尚未接入 HTTP 流程。
+- `moudles_common`：请求参数工具、数据库生命周期、AgentScope 2.x 模型工厂、文本推理与健康检查。
 
 ### 本地启动
 
@@ -48,7 +41,7 @@ SIGHT_MODEL=deepseek-flash
 uv run ruff format .          # 格式化
 uv run ruff format --check .  # 检查格式，不修改文件
 uv run ruff check .           # 静态检查
-uv run python -m unittest discover -s tests -v
+uv run python -m unittest discover -s . -v
 make check                   # 格式检查 + Ruff + 全部测试
 ```
 
@@ -61,9 +54,9 @@ Ruff 规则在 `pyproject.toml`，覆盖基础错误、未使用导入、导入�
 - 单次最多 5 个订阅地址，最终最多展示 20 篇。按源顺序读取，按规范化原文链接去重；没有语义去重或评分筛选。
 - 只处理订阅标题和摘要，不抓取文章全文；AI 失败时保留订阅摘要并返回警告。
 - 仅用于本机开发，默认绑定 `127.0.0.1`。采集请求限制响应大小、超时和重定向次数，拒绝本机与内网目标；兼容透明代理的 Fake-IP DNS。不是可直接公开部署的抓取代理。
-- “查看示例”使用 `agent/demo.xml` 的内置演示条目，不代表实时新闻。
+- “查看示例”使用 `module_digest/demo.xml` 的内置演示条目，不代表实时新闻。
 
-接口示例见 [api/info.md](api/info.md)。模型适配依据 [AgentScope 2.x 文档](https://docs.agentscope.io/latest/en/building-blocks/agent/overview) 和 [DeepSeek 官方接口说明](https://api-docs.deepseek.com/quick_start/agent_integrations/)。
+接口示例见 [API 约定](moudles_common/api.md)。模型适配依据 [AgentScope 2.x 文档](https://docs.agentscope.io/latest/en/building-blocks/agent/overview) 和 [DeepSeek 官方接口说明](https://api-docs.deepseek.com/quick_start/agent_integrations/)。
 
 ## 第二阶段演示
 
@@ -73,4 +66,4 @@ Ruff 规则在 `pyproject.toml`，覆盖基础错误、未使用导入、导入�
 4. 在“RSS 阅读”保存订阅，选择阅读 Agent 并生成清单。
 5. 在“阅读记录”重新打开历史清单并导出 Markdown。
 
-建库建表见 [脚本说明](../scripts/README.md)，表结构与保存规则见 [数据库说明](database/info.md)。会话签名密钥默认生成到已忽略的 `instance/session.key`，重启后仍有效；可通过 `SIGHT_SECRET_KEY` 指定。`make check` 同时检查后端与 scripts 文件夹。
+建库建表见 [脚本说明](../scripts/README.md)，表结构与保存规则见 [数据库说明](moudles_common/info.md)。会话签名密钥默认生成到已忽略的 `instance/session.key`，重启后仍有效；可通过 `SIGHT_SECRET_KEY` 指定。`make check` 同时检查后端与 scripts 文件夹。

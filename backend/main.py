@@ -1,17 +1,18 @@
 import os
 from pathlib import Path
 
-import pymysql
 from dotenv import load_dotenv
 from flask import Flask, jsonify
 from werkzeug.exceptions import HTTPException
 
-from api.accounts import init_accounts
-from api.rss import rss_api
-from api.workspace import workspace_api
-from database.service import ServiceError
-from database.store import init_store
-from db import get_connection
+import module_agent
+import module_conversation
+import module_digest
+import module_message
+import module_source
+import module_user
+import moudles_common
+from moudles_common import ServiceError, init_store
 
 
 def create_app(test_config: dict | None = None) -> Flask:
@@ -40,9 +41,16 @@ def create_app(test_config: dict | None = None) -> Flask:
     if test_config:
         app.config.update(test_config)
     init_store(app)
-    init_accounts(app)
-    app.register_blueprint(rss_api)
-    app.register_blueprint(workspace_api)
+    for module in (
+        module_user,
+        module_agent,
+        module_source,
+        module_conversation,
+        module_message,
+        module_digest,
+        moudles_common,
+    ):
+        module.register_controllers(app)
 
     @app.errorhandler(ServiceError)
     def service_error(error):
@@ -52,22 +60,6 @@ def create_app(test_config: dict | None = None) -> Flask:
     @app.errorhandler(HTTPException)
     def http_error(error):
         return jsonify(message=error.description), error.code
-
-    @app.get("/api/health")
-    def health():
-        return jsonify(status="ok", message="Sight 后端运行正常")
-
-    @app.get("/api/health/db")
-    def database_health():
-        try:
-            with get_connection() as connection:
-                with connection.cursor() as cursor:
-                    cursor.execute("SELECT 1 AS connected")
-                    cursor.fetchone()
-        except pymysql.MySQLError:
-            app.logger.warning("MySQL health check failed")
-            return jsonify(status="error", message="MySQL 连接失败，请检查服务和配置"), 503
-        return jsonify(status="ok", message="MySQL 连接正常")
 
     return app
 

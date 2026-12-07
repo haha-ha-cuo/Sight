@@ -12,6 +12,8 @@
 - 变更说明和验证结果在任务回复或 PR 中交代；不额外创建过程记录文档，用户指定文档位置时按要求编写。
 - 调整接口、配置或数据模型时，同步检查调用方、测试和相关说明，不留下未经要求的兼容别名、转发层或重复实现。
 - GitHub 操作优先使用 `gh` CLI。
+- 只在测试复杂逻辑的时候添加测试，不要乱加测试
+- 不要防御性编程
 
 ## Python 命名规范
 
@@ -20,7 +22,7 @@
 | 对象 | 命名规则 | 示例 |
 | --- | --- | --- |
 | Python 文件／模块 | 全小写，多词用下划线连接 | `rss_service.py`、`models.py` |
-| 包目录 | 简短、全小写，尽量不用下划线 | `agent/`、`database/` |
+| 业务包目录 | `module_` 加业务对象名 | `module_user/`、`module_digest_item/` |
 | 函数／方法 | `snake_case`，通常采用“动词 + 对象” | `fetch_feed()`、`create_user()` |
 | 变量／参数／属性 | `snake_case`，使用具体名词表达含义 | `user_id`、`feed_url` |
 | 类 | `CapWords`，每个单词首字母大写 | `AgentProfile`、`DigestRecord` |
@@ -28,7 +30,7 @@
 | 异常类 | 使用类命名格式，通常以 `Error` 结尾 | `FeedError` |
 | 内部函数／属性 | 单下划线前缀，表示非公共接口 | `_require_public_host()` |
 
-- 文件按职责命名，如 `feed_fetcher.py`、`digest_service.py`；目录已提供上下文时，保留 `agent/config.py`、`database/models.py` 这类简洁名称，不重复添加前缀。避免 `utils2.py`、`new_test.py` 等含义模糊的名称。
+- 文件按职责命名，如 `user_controller.py`、`user_service.py`、`user_convert.py`；模块内实体定义使用 `src/model.py`，运行时传输对象可使用 `src/dto.py`。避免 `utils2.py`、`new_test.py` 等含义模糊的名称。公共模块按项目约定固定命名为 `moudles_common`，不另建其他拼写的兼容包。
 - 常用函数动词保持一致：`get` 获取已有对象，`fetch` 从外部获取，`create` 创建，`save` 保存，`parse` 解析，`validate` 校验。
 - 布尔值使用能表达判断的名称，如 `is_logged_in`、`has_api_key`、`can_edit`；集合通常用复数，如 `articles`，映射体现索引依据，如 `articles_by_id`。
 - 数值存在单位或尺度歧义时，在名称中注明，如 `timeout_seconds`、`max_feed_bytes`；数量使用 `article_count` 等明确名称。
@@ -38,53 +40,64 @@
 
 ## 项目结构
 
+后端以类图的九个业务对象划分模块，对应详细设计第 1 至第 9 章。独立过程函数按职责由业务模块或公共模块承载；`module_agent` 表示用户的智能体配置，区别于 AgentScope 运行时对象。
+
 ```text
-Sight/
-├── backend/
-│   ├── main.py               # Flask 应用工厂、配置、蓝图注册与健康检查
-│   ├── api/
-│   │   ├── accounts.py       # 注册登录、会话、CSRF 与归属校验
-│   │   ├── rss.py            # RSS 配置、摘要请求与阅读记录保存
-│   │   └── workspace.py      # Agent、会话、订阅和阅读记录接口
-│   ├── agent/
-│   │   ├── config.py         # 模型供应商与 Agent 工厂
-│   │   ├── tools.py          # RSS/Atom 采集、解析、URL 校验与只读工具
-│   │   ├── models.py         # 请求内文章对象与结构化摘要
-│   │   ├── service.py        # 并发采集、去重、AI 摘要与失败回退
-│   │   ├── chat.py           # 基于会话快照和文本历史生成回复
-│   │   └── demo.xml          # 内置演示数据
-│   ├── database/
-│   │   ├── models.py         # SQLAlchemy 业务对象与表结构
-│   │   └── store.py          # 引擎、请求会话、初始化与异常处理
-│   ├── sql/                  # 数据库 SQL 脚本统一存放位置
-│   │   ├── create/           # 建库、建表与索引等初始化 SQL
-│   │   ├── migration/        # 已有数据库结构与数据迁移 SQL
-│   │   └── seeds/            # 初始数据与演示数据 SQL
-│   ├── db.py                 # MySQL 健康检查连接
-│   ├── tests/                # unittest 测试
-│   ├── Makefile              # format / lint / test / check
-│   ├── pyproject.toml        # Python 依赖与 Ruff 配置
-│   └── uv.lock               # Python 依赖锁文件
-├── frontend/                 # Vue 3 + Vite，JavaScript
-├── scripts/init_db.py        # 共用后端模型的建库建表入口
-└── docs/                     # 需求、设计说明与图表
+backend/
+├── main.py                    # 应用工厂与模块 controller 注册
+├── module_user/               # 用户
+├── module_agent/              # 智能体配置
+├── module_source/             # 订阅源、采集解析
+├── module_conversation/       # 会话、配置快照与历史
+├── module_task/               # 生成任务、输入快照与状态迁移
+├── module_article/            # 文章对象、采集数据对象
+├── module_message/            # 对话消息对及并发保存
+├── module_digest/             # 筛选清单、摘要编排与记录保存
+├── module_digest_item/        # 清单条目与生成时内容快照
+├── moudles_common/            # 请求工具、存储资源、模型工厂与公共过程
+├── sql/                       # create/、migration/、seeds/
+├── Makefile                   # format / lint / test / check
+├── pyproject.toml
+└── uv.lock
 ```
+
+各业务模块和公共模块使用同一目录骨架：
+
+```text
+module_user/
+├── __init__.py                # 模块对外访问入口，显式 __all__
+├── src/
+│   ├── __init__.py
+│   ├── controller/            # HTTP 参数、认证上下文、服务调用和响应
+│   ├── service/               # 业务规则、归属检查、事务及处理过程
+│   ├── convert/               # DO → VO 的公开字段与格式转换
+│   └── model.py               # 领域数据或 ORM 实体
+└── test/                      # 本模块测试，含 __init__.py
+```
+
+仅在有职责时编写相应实现；没有 HTTP 接口的文章、任务、清单条目模块不添加空路由。公共模块的 `src/model.py` 提供共享 ORM Base 与标识、时间函数，不集中放置九个业务实体。后端仍是一个 uv 项目，不是九个独立部署服务。
 
 ## 模块边界
 
-| 模块 | 职责与约束 |
-| --- | --- |
-| `main.py` | 装配应用、读取配置、注册蓝图；不堆放采集或模型业务逻辑 |
-| `api/` | 处理 HTTP 参数、身份、权限、业务事务和响应；复用 Agent 服务，不重复实现采集与模型调用 |
-| `agent/config.py` | 集中创建 AgentScope 模型与 Agent；供应商由 provider 明确选择，不根据模型名称猜测 |
-| `agent/tools.py` / `service.py` / `chat.py` | 处理采集、摘要与对话推理；通过参数接收配置和数据，不依赖 Flask 请求上下文或直接读写业务数据库 |
-| `agent/models.py` | 定义请求内文章和 AI 输出结构，与持久化业务对象分开 |
-| `database/models.py` / `store.py` | 定义业务表、数据库资源和存储生命周期；不调用模型或采集外部信息源 |
-| `sql/` | 集中维护数据库 SQL 脚本，按 `create/`、`migration/`、`seeds/` 分类；与 SQLAlchemy 模型保持一致 |
-| `../scripts/init_db.py` | 复用后端初始化逻辑，不维护另一套表结构 |
-| `../frontend/src/api.js` | 前端请求与 CSRF 处理入口；接口变更时检查这里及对应 Vue 组件 |
+- 跨模块生产代码只从模块根导入，如 `from module_user import UserService`、`from module_digest import generate_digest`、`from moudles_common import get_service`。禁止引用其他模块的 `src`、内部文件和下划线成员；`main.py` 与根目录脚本同样遵守。
+- 模块内部使用相对导入。根 `__init__.py` 显式导出消费者所需的函数、类型和异常，用 `__all__` 列明；不承载业务逻辑，不在导入时连接数据库、发起网络请求或构造模型实例。
+- `register_controllers(app)` 是模块的应用装配入口，延迟加载 controller 并注册蓝图；`main.py` 调用各模块入口，不穿透内部路径，也不直接编写路由。
+- controller 文件统一命名 `*_controller.py`。controller 处理协议参数、身份上下文、业务服务调用及 JSON/状态码；通过 `get_service(UserService)` 等入口注入请求级 Session，不直接查询 ORM 或提交事务。
+- service 接收明确参数和注入的 Session，执行业务规则与事务，不依赖 Flask 请求上下文。跨对象事务可使用其他模块公开导出的实体与转换函数；会话与消息互相涉及，查询消息的协作通过方法内导入公共接口，避免模块初始化循环。
+- `convert/` 仅处理 DO → VO 的字段白名单、时间格式和展示数据结构，返回普通字典或列表。不得查库、调用模型、发出 HTTP 请求、执行权限判断或修改实体。不得使用 `__dict__` 或泛化自动映射直接暴露全部字段；密码哈希、凭证明文与 ORM 内部状态不进入 VO。
+- model 保存实体字段和关系，普通 getter/setter 不单独实现；公开输出由转换函数承担，不将序列化逻辑放回实体的 `public()`/`to_dict()`。
+- `moudles_common` 提供与领域无关的 BaseService、ServiceError、数据库生命周期、请求工具、模型供应商工厂和文本推理过程，不反向导入业务模块。业务模块可调用公共模块；禁止把公共模块变成新的总业务服务。
+- 采集过程位于 `module_source`，摘要编排位于 `module_digest`，请求内文章结构位于 `module_article/src/dto.py`。网络采集和模型推理不直接写业务数据库。
+- 调整模块时同步迁移调用方、mock 路径与测试，保持每个业务模块职责独立；不新增跨领域的全能业务服务或无消费者的兼容转发包。
+- 所有测试放在所属模块的 `test/`，后端根目录不设 `tests/`。跨模块业务场景归入负责该行为的业务模块；数据库生命周期、模块边界检查和共享测试准备代码放在 `moudles_common/test/`。测试可为断言、mock 或边界验证使用内部路径，这不扩展生产代码公共接口。全量测试从 `backend/` 执行 `unittest discover -s .`。
 
-保持现有 Flask Blueprint、AgentScope 和 SQLAlchemy 分工。当前没有插件系统或微内核，不为尚无消费者的需求引入框架抽象。
+## 详细设计与输入输出契约
+
+- 实现以 `../docs/详细设计.docx` 的职责、输入输出、归属关系、失败结果和事务边界为依据。算法可以实现为类方法或过程函数，不要求一个类只能有一个算法，也不机械照搬伪代码。
+- 输入应注明来源、类型和前置条件；输出应说明返回数据、状态变化、持久化影响和异常。涉及业务行为的变更同步维护实现、测试和详细设计。
+- T01、T02 由 `module_task` 承担，构造任务快照并控制 pending → running → succeeded/failed；凭证快照只保留配置白名单。T05 由 `module_article` 构造文章，T03 由 `module_digest` 组装清单，T04 由 `module_digest_item` 构造条目。
+- 上述 T 类契约返回内存对象或待保存关联，调用方负责持久化。当前 HTTP 清单流程仍使用 D11 的 `DigestRecord.payload` 合并保存；尚未接入独立任务、文章和条目表。已有订阅暂无启停字段，构造任务时未显式设置 enabled 的订阅视为启用。不得将这些目标设计描述为已上线的独立持久化流程。
+- 保持 Flask Blueprint、AgentScope 和 SQLAlchemy 的现有分工；无消费者时不引入抽象框架或额外 VO 类层级。
 
 ## RSS 与 Agent 约定
 
@@ -101,14 +114,14 @@ Sight/
 ## 接口与持久化
 
 - 接口统一使用 `/api` 前缀和 JSON；错误响应保留可读的 `message`，不向前端暴露密钥、密码哈希、数据库连接串或供应商原始错误。
-- 私有资源查询必须同时校验登录用户与资源归属；其他用户的记录返回 404。复用 `login_required`、`owned` 和现有 CSRF 校验，不只依赖前端隐藏按钮。
+- 私有资源查询必须同时校验登录用户与资源归属；其他用户的记录返回 404。复用 `login_required`、业务服务的归属校验和现有 CSRF 校验，不只依赖前端隐藏按钮。
 - 匿名 RSS 阅读不保存结果；登录后生成清单自动保存，保存失败不能标记为已保存。
 - 会话创建时保存 Agent 配置快照，后续编辑或删除 Agent 不改变已有会话的配置。
 - 对话恢复仅使用有界普通文本历史，不反序列化或重放可执行工具状态。
 - 模型调用期间不占用数据库事务；回复成功后一次事务保存本轮用户消息和助手消息，失败不保存半轮对话，并发版本冲突返回 409。
 - 所有数据库 SQL 脚本统一放在 `backend/sql/`，不散落在根目录 `scripts/` 或其他业务目录。建库、建表和索引脚本放 `sql/create/`，结构及数据迁移放 `sql/migration/`，初始数据和演示数据放 `sql/seeds/`。
 - SQL 文件名应表达用途；有执行顺序的脚本使用可排序的序号或时间戳前缀。迁移需说明适用版本、执行顺序和数据影响；种子数据不包含真实账号凭证或用户隐私。
-- 开发使用 MySQL，自动化测试使用隔离 SQLite。六张业务表由 `database/models.py` 定义；当前初始化通过 SQLAlchemy 创建缺失的表，不会自动执行 `sql/` 下的脚本或迁移已有表结构。修改既有结构时同步模型与相关 SQL，在 `sql/migration/` 提供迁移脚本，保留用户数据。
+- 开发使用 MySQL，自动化测试使用隔离 SQLite。六张现有业务表分别由用户、智能体配置、会话、消息、订阅源和清单模块的 `src/model.py` 定义，共享 `moudles_common` 的 Base；当前初始化通过 SQLAlchemy 创建缺失的表，不会自动执行 `sql/` 下的脚本或迁移已有表结构。修改既有结构时同步模型与相关 SQL，在 `sql/migration/` 提供迁移脚本，保留用户数据。
 - 密码仅保存哈希。使用请求级 SQLAlchemy Session，正常提交，失败回滚，并在请求结束时释放资源。
 
 ## 配置与运行
@@ -135,14 +148,14 @@ make check
 # 没有 make 时使用等价命令
 uv run ruff format --check . ../scripts
 uv run ruff check . ../scripts
-uv run python -m unittest discover -s tests -v
+uv run python -m unittest discover -s . -v
 # 按影响范围运行测试
-uv run python -m unittest discover -s tests -p 'test_rss.py' -v
-uv run python -m unittest discover -s tests -p 'test_workspace.py' -v
+uv run python -m unittest module_source.test.test_feed module_digest.test.test_generation moudles_common.test.test_chat -v
+uv run python -m unittest module_conversation.test.test_service module_digest.test.test_rss_controller module_message.test.test_message_controller -v
 ```
 
 - 纯文档修改检查事实、链接与差异，不运行无关测试。后端行为变更先验证受影响用例，再执行 `make check`；不通过删除有效断言或扩大容错掩盖失败。
-- `test_rss.py` 覆盖解析、采集边界、摘要回退、API 和 Agent 工具调用；`test_workspace.py` 覆盖账号、权限、持久化、会话事务与聊天行为。优先扩展现有用例，避免重复测试或仅复述实现的断言。
+- 模块测试覆盖采集、摘要、文本推理、会话历史、任务状态、清单条目与字段转换；各业务模块的 `test/test_*_controller.py` 覆盖接口、权限、持久化与并发事务。`moudles_common/test/test_store_integration.py` 覆盖数据库生命周期和推理时的事务释放，`moudles_common/test/test_module_boundaries.py` 验证公共导入边界及各模块独立导入。共享测试准备代码位于 `moudles_common/test/workspace_fixture.py`，不包含测试用例。保留原有回归断言，新增测试关注业务契约和失败边界。
 - 普通回归使用模拟 HTTP、假模型响应及隔离数据库；不因检查代码自行调用真实供应商或操作用户数据库。真实模型验收须由用户明确要求。
 - 前端联动修改在 `../frontend/` 执行 `npm ci` 和 `npm run build`，并验证受影响的页面流程；当前未配置前端 lint 或自动化测试命令，不报告未执行的检查。
 - Python 依赖变更同步更新 `pyproject.toml` 与 `uv.lock`；前端依赖变更同步更新 `package.json` 与 `package-lock.json`。
@@ -151,9 +164,9 @@ uv run python -m unittest discover -s tests -p 'test_workspace.py' -v
 
 - [项目启动与功能说明](../README.md)
 - [后端原型说明](Readme.md)
-- [API 与响应约定](api/info.md)
-- [Agent 实现说明](agent/info.md)
-- [数据库模型与保存规则](database/info.md)
+- [API 与响应约定](moudles_common/api.md)
+- [摘要与 Agent 实现说明](module_digest/info.md)
+- [公共资源与保存规则](moudles_common/info.md)
 - [数据库初始化脚本](../scripts/README.md)
 - [需求文档编写说明](../docs/文档编写说明.md)
 

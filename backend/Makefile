@@ -7,9 +7,9 @@ lint:
 	uv run ruff check . ../scripts
 
 test:
-	uv run python -m unittest discover -s tests -v
+	uv run python -m unittest discover -s . -v
 
 check:
 	uv run ruff format --check . ../scripts
 	uv run ruff check . ../scripts
-	uv run python -m unittest discover -s tests -v
+	uv run python -m unittest discover -s . -v

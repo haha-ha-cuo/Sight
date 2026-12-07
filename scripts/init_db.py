@@ -5,9 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
-from database.models import Base  # noqa: E402
-from database.store import init_schema  # noqa: E402
 from main import create_app  # noqa: E402
+from moudles_common import Base, init_schema  # noqa: E402
 
 
 def main() -> int:
