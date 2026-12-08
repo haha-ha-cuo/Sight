@@ -1,8 +1,9 @@
 import json
 import unittest
+from datetime import UTC, datetime
 from unittest.mock import AsyncMock, patch
 
-from module_article import FeedArticle
+from module_article import Article
 from module_source import FeedError, SubscriptionTools
 
 
@@ -17,14 +18,16 @@ class SubscriptionToolTests(unittest.IsolatedAsyncioTestCase):
             for i in range(6)
         ]
         self.tools = SubscriptionTools(self.sources)
-        self.article = FeedArticle(
+        self.article = Article(
             id="article-1",
             title="测试文章",
             url="https://example.com/article",
             source="来源",
             published_at=None,
             feed_summary="摘要",
-            summary="摘要",
+            source_id=None,
+            source_url=None,
+            collected_at=datetime.now(UTC),
         )
 
     async def test_rejects_unknown_sources_urls_and_excessive_limits_without_fetching(self):

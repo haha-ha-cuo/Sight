@@ -1,8 +1,7 @@
-"""文章对象与采集数据的公共接口。"""
+"""文章领域对象及其公开输出。"""
 
-from .src.convert.article_convert import feed_article_to_vo
-from .src.dto import FeedArticle
+from .src.convert.article_convert import article_to_vo
 from .src.model import Article
 from .src.service.article_service import build_article
 
-__all__ = ["FeedArticle", "feed_article_to_vo", "Article", "build_article"]
+__all__ = ["Article", "article_to_vo", "build_article"]

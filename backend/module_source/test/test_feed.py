@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock, patch
 
 import httpx
 
+from module_article import article_to_vo
 from module_source.src.service.feed_service import (
     FeedError,
     _require_public_host,
@@ -34,15 +35,15 @@ class ParserTests(unittest.TestCase):
         name, articles = parse_feed(DEMO, "https://example.com/", 2)
         self.assertIn("示例", name)
         self.assertEqual(len(articles), 2)
-        self.assertEqual(articles[0].summary_kind, "feed")
+        self.assertEqual(article_to_vo(articles[0])["summary_kind"], "feed")
 
     def test_atom_sanitizing_dates_and_deduplication(self):
         name, articles = parse_feed(ATOM, "https://example.com/feed", 20)
         self.assertEqual(name, "Atom")
         self.assertEqual(len(articles), 1)
-        self.assertEqual(articles[0].summary, "Hello & world")
+        self.assertEqual(articles[0].feed_summary, "Hello & world")
         self.assertEqual(articles[0].url, "https://example.com/one")
-        self.assertEqual(articles[0].published_at, "2026-11-12T00:00:00+00:00")
+        self.assertEqual(articles[0].published_at.isoformat(), "2026-11-12T00:00:00+00:00")
 
     def test_invalid_feed_and_entities(self):
         for content in [b"<html>not a feed</html>", b"<!DOCTYPE rss><rss/>", b"<rss>"]:

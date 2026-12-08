@@ -48,6 +48,7 @@ export function downloadDigest(result) {
       const kind = article.summary_kind === 'ai' ? 'AI 摘要' : '订阅摘要'
       return '## ' + escape(article.title) + '\n\n' + escape(article.summary)
         + '\n\n来源：' + escape(article.source) + ' · ' + kind + original
+        + (article.reason ? '\n\n入选理由：' + escape(article.reason) : '')
     }),
     ...result.warnings.map((warning) => '提示：' + escape(warning)),
   ].join('\n\n')

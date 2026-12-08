@@ -26,6 +26,7 @@ const selected = ref([])
 const customUrls = ref('')
 const limit = ref(10)
 const mode = ref('feed')
+const requirement = ref('')
 const generating = ref(false)
 const generationError = ref('')
 const agentId = ref('')
@@ -124,6 +125,7 @@ async function generate() {
   try {
     const value = await digestApi.generate({
       urls, limit: limit.value, mode: mode.value,
+      requirement: mode.value === 'ai' ? requirement.value.trim() : '',
       ...(userId && agentId.value ? { agent_id: agentId.value } : {}),
     })
     if (userId !== auth.user?.id) return
@@ -260,6 +262,7 @@ defineExpose({ restore, forgetConversation, showNews })
         <input v-model="query" type="search" :aria-label="t('在结果中查找')" :placeholder="t('在结果中查找')" />
       </label>
       <p v-if="generating" class="notice" role="status">{{ t(mode === 'ai' ? '正在读取订阅并生成摘要…' : '正在读取订阅…') }}</p>
+      <p v-if="digest.task && digest.overview && !activeSource && (!relatedOnly || !current)" class="notice">{{ digest.overview }}</p>
       <p v-for="warning in digest.warnings" v-show="!relatedOnly" :key="warning" class="notice" role="status">{{ warning }}</p>
       <p v-if="!articles.length && !generating" class="empty-result">
         {{ query ? t('没有匹配的资讯。') : activeSource ? t('当前结果中没有来自该订阅的文章，可在阅读设置中选择该订阅生成清单。') : relatedOnly ? t('Agent 尚未列出文章。可以生成阅读清单，或在对话中让 Agent 列出文章链接。') : t('本次阅读清单暂无文章。') }}
@@ -276,6 +279,7 @@ defineExpose({ restore, forgetConversation, showNews })
             <template v-else>{{ article.title }}</template>
           </h2>
           <p>{{ article.summary }}</p>
+          <p v-if="article.reason" class="muted">{{ t('入选理由') }}：{{ article.reason }}</p>
           <div class="story-actions">
             <button class="text-button accent" type="button" :disabled="sending || attached.some(({ id }) => id === article.id)" @click="attach(article)">
               {{ attached.some(({ id }) => id === article.id) ? t('已加入对话') : t('加入对话') }}
@@ -370,7 +374,7 @@ defineExpose({ restore, forgetConversation, showNews })
         </fieldset>
         <label>{{ t('自定义 RSS / Atom 地址') }} <textarea v-model="customUrls" rows="2" :placeholder="t('每行一个地址')" :disabled="generating" />
         </label>
-        <label>{{ t('显示条数') }} <select v-model.number="limit" :disabled="generating">
+        <label>{{ t('最多条数') }} <select v-model.number="limit" :disabled="generating">
             <option v-for="count in [5, 10, 20]" :key="count" :value="count">{{ t('{count} 条', { count }) }}</option>
           </select>
         </label>
@@ -378,6 +382,12 @@ defineExpose({ restore, forgetConversation, showNews })
             <option value="feed">{{ t('订阅自带摘要') }}</option>
             <option value="ai" :disabled="!aiAvailable">{{ t('AI 中文摘要') }}{{ aiAvailable ? '' : ' · ' + t('待配置') }}</option>
           </select>
+        </label>
+        <label>{{ t('阅读需求（可选）') }}
+          <textarea v-model="requirement" rows="3" maxlength="1000"
+            :placeholder="t('例如：优先关注开源 AI 开发工具，排除硬件促销')"
+            :disabled="generating || mode !== 'ai'" />
+          <small>{{ t('AI 按需求筛选和排序，可能少于上限；订阅摘要模式保持来源顺序。') }}</small>
         </label>
         <button class="primary" type="submit" :disabled="generating">{{ generating ? t('正在生成…') : t('生成阅读清单') }}</button>
       </form>

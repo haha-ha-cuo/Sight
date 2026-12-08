@@ -1,14 +1,12 @@
 """RSS/Atom 采集与 AgentScope 2.x 只读工具。"""
 
 import asyncio
-import hashlib
 import ipaddress
 import json
 import re
 import socket
 from datetime import UTC, datetime
 from html.parser import HTMLParser
-from typing import Any
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import feedparser
@@ -17,8 +15,7 @@ from agentscope.message import TextBlock
 from agentscope.permission import PermissionBehavior, PermissionDecision
 from agentscope.tool import FunctionTool, ToolChunk
 
-from module_article import FeedArticle as Article
-from module_article import feed_article_to_vo
+from module_article import Article, article_to_vo, build_article
 
 MAX_FEED_BYTES = 2 * 1024 * 1024
 FAKE_IP_NETWORK = ipaddress.ip_network("198.18.0.0/15")
@@ -58,7 +55,7 @@ def plain_text(value: str, max_length: int = 1600) -> str:
     return re.sub(r"\s+", " ", " ".join(parser.parts)).strip()[:max_length]
 
 
-def normalize_url(value: str) -> bytes | Any:
+def normalize_url(value: str) -> str:
     """只接受不带认证信息的 HTTP(S) URL，并去掉片段用于去重。"""
     try:
         parts = urlsplit(value.strip())
@@ -121,16 +118,17 @@ def parse_feed(content: bytes, source_url: str, limit: int) -> tuple[str, list[A
         summary = plain_text(entry.get("summary", ""))
         published = entry.get("published_parsed") or entry.get("updated_parsed")
         articles.append(
-            Article(
-                id=hashlib.sha256(url.encode()).hexdigest()[:16],
-                title=plain_text(entry.get("title", ""), 300) or "无标题",
-                url=url,
-                source=source_name,
-                published_at=(
-                    datetime(*published[:6], tzinfo=UTC).isoformat() if published else None
-                ),
-                feed_summary=summary,
-                summary=summary or "该订阅条目未提供摘要，请查看原文。",
+            build_article(
+                None,
+                {
+                    "title": plain_text(entry.get("title", ""), 300) or "无标题",
+                    "url": url,
+                    "source": source_name,
+                    "source_url": source_url,
+                    "published_at": datetime(*published[:6], tzinfo=UTC) if published else None,
+                    "summary": summary,
+                },
+                datetime.now(UTC),
             )
         )
         if len(articles) >= limit:
@@ -177,9 +175,7 @@ def rss_tool(articles: list[Article]) -> FunctionTool:
         """读取本次请求采集的 RSS 文章，包含 ID、标题、原文链接和订阅摘要。"""
         return ToolChunk(
             content=[
-                TextBlock(
-                    text=json.dumps([feed_article_to_vo(a) for a in articles], ensure_ascii=False)
-                )
+                TextBlock(text=json.dumps([article_to_vo(a) for a in articles], ensure_ascii=False))
             ]
         )
 

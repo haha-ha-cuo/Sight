@@ -15,9 +15,11 @@ class MoudlesCommonTests(WorkspaceTestCase):
             self.assertFalse(get_session().in_transaction())
             return "回复"
 
+        from module_digest import generate_digest
+
         async def digest(*args):
             self.assertFalse(get_session().in_transaction())
-            return {"overview": "摘要", "articles": [], "demo": True}
+            return await generate_digest(*args)
 
         with patch(
             "module_conversation.src.service.conversation_flow.reply_to_conversation",
@@ -30,7 +32,8 @@ class MoudlesCommonTests(WorkspaceTestCase):
                 201,
             )
         with patch(
-            "module_digest.src.controller.digest_controller.generate_digest", side_effect=digest
+            "module_digest.src.service.digest_generation_service.generate_digest",
+            side_effect=digest,
         ):
             self.assertEqual(
                 call(self.client, "POST", "/api/digest", {"demo": True}).status_code, 200
