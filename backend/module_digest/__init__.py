@@ -12,9 +12,6 @@ def register_controllers(app):
     from .src.controller.digest_controller import digest_api
 
     app.register_blueprint(digest_api)
-    from .src.controller.rss_controller import rss_api
-
-    app.register_blueprint(rss_api)
 
 
 __all__ = [

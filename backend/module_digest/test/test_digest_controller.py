@@ -10,14 +10,14 @@ class ModuleDigestTests(WorkspaceTestCase):
         response = call(
             self.client,
             "POST",
-            "/api/digests",
+            "/api/digest",
             {"demo": True, "limit": 2, "agent_id": self.agent["id"]},
         )
         self.assertEqual(response.status_code, 200)
         id = response.json["id"]
-        self.assertEqual(self.client.get(f"/api/digests/{id}").json, response.json)
-        self.assertEqual(self.client.get("/api/digests").json["digests"][0]["count"], 2)
-        guest = self.app.test_client().post("/api/digests", json={"demo": True})
+        self.assertEqual(self.client.get(f"/api/digest/{id}").json, response.json)
+        self.assertEqual(self.client.get("/api/digest").json["digests"][0]["count"], 2)
+        guest = self.app.test_client().post("/api/digest", json={"demo": True})
         self.assertEqual(guest.status_code, 200)
         self.assertNotIn("id", guest.json)
         with Session(self.app.extensions["sight_engine"]) as db:

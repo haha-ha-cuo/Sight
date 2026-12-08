@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { api } from '../api'
+import { userApi } from '../api'
 
 const emit = defineEmits(['done', 'close'])
 const register = ref(false)
@@ -10,11 +10,13 @@ const error = ref('')
 const busy = ref(false)
 
 async function submit() {
+  if (busy.value) return
   busy.value = true
   error.value = ''
   try {
-    await api(`/api/auth/${register.value ? 'register' : 'login'}`, {
-      method: 'POST', body: { username: username.value, password: password.value },
+    await userApi.authenticate(register.value ? 'register' : 'login', {
+      username: username.value,
+      password: password.value,
     })
     password.value = ''
     emit('done')
@@ -30,7 +32,7 @@ async function submit() {
   <section class="account-panel auth-panel" aria-label="账号登录">
     <div class="section-heading">
       <h2>{{ register ? '创建账号' : '登录 Sight' }}</h2>
-      <button type="button" class="text-button" @click="emit('close')">关闭</button>
+      <button type="button" class="text-button" :disabled="busy" @click="emit('close')">关闭</button>
     </div>
     <p class="help">登录后可保存 Agent、对话、订阅和阅读记录。</p>
     <p v-if="error" class="notice error" role="alert">{{ error }}</p>

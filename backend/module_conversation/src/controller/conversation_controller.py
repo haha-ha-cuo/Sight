@@ -4,16 +4,16 @@ from moudles_common import get_service, json_body, login_required, text_field
 
 from ..service.conversation_service import ConversationService
 
-conversation_api = Blueprint("conversation", __name__)
+conversation_api = Blueprint("conversation", __name__, url_prefix="/api/conversation")
 
 
-@conversation_api.get("/api/conversations")
+@conversation_api.get("")
 @login_required
 def conversations():
     return jsonify(conversations=get_service(ConversationService).list_conversations(g.user["id"]))
 
 
-@conversation_api.post("/api/conversations")
+@conversation_api.post("")
 @login_required
 def create_conversation():
     agent_id = text_field(json_body(), "agent_id", 32)
@@ -22,13 +22,13 @@ def create_conversation():
     ), 201
 
 
-@conversation_api.get("/api/conversations/<id>")
+@conversation_api.get("/<id>")
 @login_required
 def conversation_detail(id):
     return jsonify(get_service(ConversationService).conversation_detail(g.user["id"], id))
 
 
-@conversation_api.delete("/api/conversations/<id>")
+@conversation_api.delete("/<id>")
 @login_required
 def remove_conversation(id):
     get_service(ConversationService).remove_conversation(g.user["id"], id)

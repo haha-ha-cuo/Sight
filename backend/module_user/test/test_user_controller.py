@@ -12,42 +12,43 @@ class ModuleUserTests(WorkspaceTestCase):
             self.assertNotEqual(user.password_hash, PASSWORD)
             self.assertTrue(check_password_hash(user.password_hash, PASSWORD))
         response = call(
-            self.client, "POST", "/api/auth/register", {"username": "ALICE", "password": PASSWORD}
+            self.client, "POST", "/api/user/register", {"username": "ALICE", "password": PASSWORD}
         )
         self.assertEqual(response.status_code, 409)
-        self.assertNotIn("password", self.client.get("/api/auth/me").get_data(as_text=True))
+        self.assertNotIn("password", self.client.get("/api/user/me").get_data(as_text=True))
 
     def test_login_logout_and_csrf_rotation(self):
-        old_token = self.client.get("/api/auth/me").json["csrf_token"]
-        self.assertEqual(call(self.client, "POST", "/api/auth/logout").status_code, 200)
-        self.assertIsNone(self.client.get("/api/auth/me").json["user"])
+        old_token = self.client.get("/api/user/me").json["csrf_token"]
+        self.assertEqual(call(self.client, "POST", "/api/user/logout").status_code, 200)
+        self.assertIsNone(self.client.get("/api/user/me").json["user"])
         bad = call(
-            self.client, "POST", "/api/auth/login", {"username": "alice", "password": "wrong"}
+            self.client, "POST", "/api/user/login", {"username": "alice", "password": "wrong"}
         )
         self.assertEqual(bad.status_code, 401)
         good = call(
-            self.client, "POST", "/api/auth/login", {"username": "alice", "password": PASSWORD}
+            self.client, "POST", "/api/user/login", {"username": "alice", "password": PASSWORD}
         )
         self.assertEqual(good.status_code, 200)
         self.assertNotEqual(old_token, good.json["csrf_token"])
         self.assertEqual(
-            self.client.post("/api/auth/logout", headers={"X-CSRF-Token": old_token}).status_code,
+            self.client.post("/api/user/logout", headers={"X-CSRF-Token": old_token}).status_code,
             403,
         )
 
     def test_private_endpoints_require_login(self):
         guest = self.app.test_client()
-        for path in ("/api/agents", "/api/sources", "/api/conversations", "/api/digests"):
+        for path in ("/api/agent", "/api/source", "/api/conversation", "/api/digest"):
             with self.subTest(path=path):
                 self.assertEqual(guest.get(path).status_code, 401)
 
     def test_mutations_require_csrf(self):
         for path in (
-            "/api/agents",
-            "/api/sources",
-            "/api/conversations",
-            "/api/auth/logout",
-            "/api/digests",
+            "/api/agent",
+            "/api/source",
+            "/api/conversation",
+            "/api/message/example",
+            "/api/user/logout",
+            "/api/digest",
         ):
             with self.subTest(path=path):
                 self.assertEqual(self.client.post(path, json={"demo": True}).status_code, 403)
@@ -61,7 +62,7 @@ class ModuleUserTests(WorkspaceTestCase):
             ("valid", 123),
         ]:
             response = call(
-                guest, "POST", "/api/auth/register", {"username": username, "password": password}
+                guest, "POST", "/api/user/register", {"username": username, "password": password}
             )
             self.assertEqual(response.status_code, 400)
 
@@ -70,29 +71,29 @@ class ModuleUserTests(WorkspaceTestCase):
         source = call(
             self.client,
             "POST",
-            "/api/sources",
+            "/api/source",
             {"name": "私有源", "url": "https://example.com/feed"},
         ).json["source"]
-        digest = call(self.client, "POST", "/api/digests", {"demo": True}).json
+        digest = call(self.client, "POST", "/api/digest", {"demo": True}).json
         bob = self.app.test_client()
-        call(bob, "POST", "/api/auth/register", {"username": "bob", "password": PASSWORD})
-        for path in (f"/api/conversations/{chat_id}", f"/api/digests/{digest['id']}"):
+        call(bob, "POST", "/api/user/register", {"username": "bob", "password": PASSWORD})
+        for path in (f"/api/conversation/{chat_id}", f"/api/digest/{digest['id']}"):
             self.assertEqual(bob.get(path).status_code, 404)
         for path in (
-            f"/api/agents/{self.agent['id']}",
-            f"/api/conversations/{chat_id}",
-            f"/api/sources/{source['id']}",
-            f"/api/digests/{digest['id']}",
+            f"/api/agent/{self.agent['id']}",
+            f"/api/conversation/{chat_id}",
+            f"/api/source/{source['id']}",
+            f"/api/digest/{digest['id']}",
         ):
             self.assertEqual(call(bob, "DELETE", path).status_code, 404)
         self.assertEqual(
-            call(bob, "POST", "/api/conversations", {"agent_id": self.agent["id"]}).status_code, 404
+            call(bob, "POST", "/api/conversation", {"agent_id": self.agent["id"]}).status_code, 404
         )
         self.assertEqual(
             call(
-                bob, "POST", "/api/digests", {"demo": True, "agent_id": self.agent["id"]}
+                bob, "POST", "/api/digest", {"demo": True, "agent_id": self.agent["id"]}
             ).status_code,
             404,
         )
-        self.assertEqual(bob.get("/api/sources").json["sources"], [])
-        self.assertEqual(bob.get("/api/digests").json["digests"], [])
+        self.assertEqual(bob.get("/api/source").json["sources"], [])
+        self.assertEqual(bob.get("/api/digest").json["digests"], [])

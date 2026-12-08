@@ -9,16 +9,16 @@ class ModuleAgentTests(WorkspaceTestCase):
         id = self.new_chat()
         update = {**self.agent, "name": "已更新助手", "system_prompt": "新的提示词"}
         self.assertEqual(
-            call(self.client, "PUT", f"/api/agents/{self.agent['id']}", update).status_code, 200
+            call(self.client, "PUT", f"/api/agent/{self.agent['id']}", update).status_code, 200
         )
-        detail = self.client.get(f"/api/conversations/{id}").json
+        detail = self.client.get(f"/api/conversation/{id}").json
         self.assertEqual(detail["conversation"]["agent_name"], self.agent["name"])
         with Session(self.app.extensions["sight_engine"]) as db:
             self.assertNotEqual(db.get(Conversation, id).system_prompt, "新的提示词")
         self.assertEqual(
-            call(self.client, "DELETE", f"/api/agents/{self.agent['id']}").status_code, 204
+            call(self.client, "DELETE", f"/api/agent/{self.agent['id']}").status_code, 204
         )
-        detail = self.client.get(f"/api/conversations/{id}")
+        detail = self.client.get(f"/api/conversation/{id}")
         self.assertEqual(detail.status_code, 200)
         self.assertIsNone(detail.json["conversation"]["agent_id"])
 
@@ -29,4 +29,4 @@ class ModuleAgentTests(WorkspaceTestCase):
             {**self.agent, "provider": "unknown"},
             {**self.agent, "system_prompt": " "},
         ):
-            self.assertEqual(call(self.client, "POST", "/api/agents", body).status_code, 400)
+            self.assertEqual(call(self.client, "POST", "/api/agent", body).status_code, 400)

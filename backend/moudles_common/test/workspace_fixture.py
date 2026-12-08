@@ -16,7 +16,7 @@ PASSWORD = "test-password-123"
 
 
 def call(client, method, path, data=None):
-    token = client.get("/api/auth/me").json["csrf_token"]
+    token = client.get("/api/user/me").json["csrf_token"]
     return client.open(path, method=method, json=data, headers={"X-CSRF-Token": token})
 
 
@@ -27,13 +27,13 @@ class WorkspaceTestCase(unittest.TestCase):
         self.addCleanup(self.app.extensions["sight_engine"].dispose)
         self.client = self.app.test_client()
         response = call(
-            self.client, "POST", "/api/auth/register", {"username": "alice", "password": PASSWORD}
+            self.client, "POST", "/api/user/register", {"username": "alice", "password": PASSWORD}
         )
         self.assertEqual(response.status_code, 201)
         self.user_id = response.json["user"]["id"]
-        self.agent = self.client.get("/api/agents").json["agents"][0]
+        self.agent = self.client.get("/api/agent").json["agents"][0]
 
     def new_chat(self):
-        response = call(self.client, "POST", "/api/conversations", {"agent_id": self.agent["id"]})
+        response = call(self.client, "POST", "/api/conversation", {"agent_id": self.agent["id"]})
         self.assertEqual(response.status_code, 201)
         return response.json["conversation"]["id"]

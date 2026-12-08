@@ -14,7 +14,7 @@ class ModuleConversationTests(WorkspaceTestCase):
             "module_message.src.controller.message_controller.reply_to_conversation",
             new=AsyncMock(return_value="你好"),
         ):
-            call(self.client, "POST", f"/api/conversations/{id}/messages", {"content": "你好"})
-        self.assertEqual(call(self.client, "DELETE", f"/api/conversations/{id}").status_code, 204)
+            call(self.client, "POST", f"/api/message/{id}", {"content": "你好"})
+        self.assertEqual(call(self.client, "DELETE", f"/api/conversation/{id}").status_code, 204)
         with Session(self.app.extensions["sight_engine"]) as db:
             self.assertEqual(db.scalar(select(func.count()).select_from(Message)), 0)

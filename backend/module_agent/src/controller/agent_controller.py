@@ -4,7 +4,7 @@ from moudles_common import PROVIDER_KEYS, get_service, json_body, login_required
 
 from ..service.agent_service import AgentService
 
-agent_api = Blueprint("agent", __name__)
+agent_api = Blueprint("agent", __name__, url_prefix="/api/agent")
 
 
 def agent_fields(data: dict) -> dict:
@@ -19,27 +19,27 @@ def agent_fields(data: dict) -> dict:
     }
 
 
-@agent_api.get("/api/agents")
+@agent_api.get("")
 @login_required
 def agents():
     return jsonify(agents=get_service(AgentService).list_agents(g.user["id"]))
 
 
-@agent_api.post("/api/agents")
+@agent_api.post("")
 @login_required
 def create_agent():
     fields = agent_fields(json_body())
     return jsonify(agent=get_service(AgentService).create_agent(g.user["id"], fields)), 201
 
 
-@agent_api.put("/api/agents/<id>")
+@agent_api.put("/<id>")
 @login_required
 def update_agent(id):
     fields = agent_fields(json_body())
     return jsonify(agent=get_service(AgentService).update_agent(g.user["id"], id, fields))
 
 
-@agent_api.delete("/api/agents/<id>")
+@agent_api.delete("/<id>")
 @login_required
 def remove_agent(id):
     get_service(AgentService).remove_agent(g.user["id"], id)

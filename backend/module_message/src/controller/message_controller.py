@@ -14,10 +14,10 @@ from moudles_common import (
 
 from ..service.message_service import MessageService
 
-message_api = Blueprint("message", __name__)
+message_api = Blueprint("message", __name__, url_prefix="/api/message")
 
 
-@message_api.post("/api/conversations/<id>/messages")
+@message_api.post("/<id>")
 @login_required
 def send_message(id):
     content = text_field(json_body(), "content", 6000)

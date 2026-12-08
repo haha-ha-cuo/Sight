@@ -24,21 +24,19 @@ class MoudlesCommonTests(WorkspaceTestCase):
             side_effect=reply,
         ):
             self.assertEqual(
-                call(
-                    self.client, "POST", f"/api/conversations/{id}/messages", {"content": "问题"}
-                ).status_code,
+                call(self.client, "POST", f"/api/message/{id}", {"content": "问题"}).status_code,
                 201,
             )
         with patch(
-            "module_digest.src.controller.rss_controller.generate_digest", side_effect=digest
+            "module_digest.src.controller.digest_controller.generate_digest", side_effect=digest
         ):
             self.assertEqual(
-                call(self.client, "POST", "/api/digests", {"demo": True}).status_code, 200
+                call(self.client, "POST", "/api/digest", {"demo": True}).status_code, 200
             )
 
     def test_repeated_init_preserves_data(self):
         init_schema(self.app)
-        self.assertEqual(self.client.get("/api/agents").json["agents"][0]["id"], self.agent["id"])
+        self.assertEqual(self.client.get("/api/agent").json["agents"][0]["id"], self.agent["id"])
 
     def test_data_survives_new_app_instance(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -52,16 +50,16 @@ class MoudlesCommonTests(WorkspaceTestCase):
             call(
                 client,
                 "POST",
-                "/api/auth/register",
+                "/api/user/register",
                 {"username": "persisted", "password": PASSWORD},
             )
             call(
                 client,
                 "POST",
-                "/api/sources",
+                "/api/source",
                 {"name": "持久订阅", "url": "https://example.com/feed"},
             )
-            call(client, "POST", "/api/digests", {"demo": True})
+            call(client, "POST", "/api/digest", {"demo": True})
             first.extensions["sight_engine"].dispose()
             second = create_app(settings)
             try:
@@ -69,11 +67,11 @@ class MoudlesCommonTests(WorkspaceTestCase):
                 response = call(
                     client,
                     "POST",
-                    "/api/auth/login",
+                    "/api/user/login",
                     {"username": "persisted", "password": PASSWORD},
                 )
                 self.assertEqual(response.status_code, 200)
-                self.assertEqual(len(client.get("/api/sources").json["sources"]), 1)
-                self.assertEqual(len(client.get("/api/digests").json["digests"]), 1)
+                self.assertEqual(len(client.get("/api/source").json["sources"]), 1)
+                self.assertEqual(len(client.get("/api/digest").json["digests"]), 1)
             finally:
                 second.extensions["sight_engine"].dispose()

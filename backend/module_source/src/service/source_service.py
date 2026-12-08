@@ -25,6 +25,16 @@ class SourceService(BaseService):
             url_hash=hashlib.sha256(normalized_url.encode()).hexdigest(),
         )
         self.db.add(row)
+        return self._save_source(row)
+
+    def update_source(self, user_id: str, source_id: str, name: str, normalized_url: str) -> dict:
+        row = self._owned(RssSource, user_id, source_id)
+        row.name = name
+        row.url = normalized_url
+        row.url_hash = hashlib.sha256(normalized_url.encode()).hexdigest()
+        return self._save_source(row)
+
+    def _save_source(self, row: RssSource) -> dict:
         try:
             self.db.commit()
         except IntegrityError:

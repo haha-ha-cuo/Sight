@@ -7,7 +7,7 @@ from moudles_common import csrf_token, get_service, json_body, login_user, text_
 
 from ..service.user_service import UserService
 
-accounts_api = Blueprint("accounts", __name__)
+accounts_api = Blueprint("user", __name__, url_prefix="/api/user")
 
 
 def init_accounts(app):
@@ -20,10 +20,8 @@ def init_accounts(app):
             if g.user is None:
                 session.clear()
         if request.method in {"POST", "PUT", "PATCH", "DELETE"} and (
-            request.path.startswith(
-                ("/api/auth/", "/api/agents", "/api/conversations", "/api/sources")
-            )
-            or (g.user and request.path.startswith("/api/digests"))
+            request.blueprint in {"user", "agent", "conversation", "message", "source"}
+            or (g.user and request.blueprint == "digest")
         ):
             expected = session.get("csrf_token", "")
             supplied = request.headers.get("X-CSRF-Token", "")
@@ -33,12 +31,12 @@ def init_accounts(app):
     app.register_blueprint(accounts_api)
 
 
-@accounts_api.get("/api/auth/me")
+@accounts_api.get("/me")
 def me():
     return jsonify(user=g.user if g.user else None, csrf_token=csrf_token())
 
 
-@accounts_api.post("/api/auth/register")
+@accounts_api.post("/register")
 def register():
     data = json_body()
     username = text_field(data, "username", 32, 3).lower()
@@ -53,7 +51,7 @@ def register():
     return jsonify(login_user(user)), 201
 
 
-@accounts_api.post("/api/auth/login")
+@accounts_api.post("/login")
 def login():
     data = json_body()
     username = text_field(data, "username", 32, 3).lower()
@@ -64,7 +62,7 @@ def login():
     return jsonify(login_user(user))
 
 
-@accounts_api.post("/api/auth/logout")
+@accounts_api.post("/logout")
 def logout():
     session.clear()
     return jsonify(user=None, csrf_token=csrf_token())
