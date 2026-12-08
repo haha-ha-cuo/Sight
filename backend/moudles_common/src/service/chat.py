@@ -4,12 +4,17 @@ import asyncio
 
 from agentscope.agent import Agent, ReActConfig
 from agentscope.message import Msg, TextBlock
+from agentscope.tool import FunctionTool, Toolkit
 
 from .model_factory import create_model
 
 
 async def reply_to_conversation(
-    config: dict, profile: dict, history: list[dict], content: str
+    config: dict,
+    profile: dict,
+    history: list[dict],
+    content: str,
+    tools: list[FunctionTool] | None = None,
 ) -> str:
     """API 调用接口：输入配置快照及有界文本历史，返回回复或抛出推理异常。
 
@@ -20,7 +25,8 @@ async def reply_to_conversation(
         name="SightChat",
         system_prompt=profile["system_prompt"],
         model=create_model(settings),
-        react_config=ReActConfig(max_iters=2, interruption_raise_cancelled_error=True),
+        toolkit=Toolkit(tools=tools or []),
+        react_config=ReActConfig(max_iters=6, interruption_raise_cancelled_error=True),
     )
     messages = [
         Msg(name=item["role"], role=item["role"], content=[TextBlock(text=item["content"])])

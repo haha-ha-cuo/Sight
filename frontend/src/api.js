@@ -65,6 +65,12 @@ export const sourceApi = {
   remove: (id) => api('/api/source/' + id, { method: 'DELETE' }),
 }
 
+export const readingApi = {
+  list: () => api('/api/reading'),
+  record: (body) => api('/api/reading', { method: 'POST', body }),
+  remove: (id) => api('/api/reading/' + id, { method: 'DELETE' }),
+}
+
 export const conversationApi = {
   list: () => api('/api/conversation'),
   get: (id) => api('/api/conversation/' + id),
@@ -73,9 +79,9 @@ export const conversationApi = {
 }
 
 export const messageApi = {
-  send: (id, content) => api('/api/message/' + id, {
+  send: (conversationId, content) => api('/api/message', {
     method: 'POST',
-    body: { content },
+    body: { conversation_id: conversationId, content },
     signal: AbortSignal.timeout(120000),
   }),
 }

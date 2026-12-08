@@ -1,3 +1,6 @@
+import { t } from './i18n'
+import { preferences } from './preferences'
+
 const stories = [
   ['少数派', '让信息回到它该有的样子', '建立自己的信息节奏。', '10:24', 'https://sspai.com'],
   ['阮一峰的网络日志', '科技爱好者周刊：保持好奇', '工具、想法与开源项目。', '10:18', 'https://www.ruanyifeng.com/blog/weekly/'],
@@ -30,7 +33,7 @@ export function safeLink(value) {
 }
 
 export function formatTime(value, options = { dateStyle: 'medium', timeStyle: 'short' }) {
-  return value ? new Date(value).toLocaleString('zh-CN', options) : '时间未知'
+  return value ? new Date(value).toLocaleString(preferences.language, options) : t('时间未知')
 }
 
 export function downloadDigest(result) {
@@ -75,7 +78,7 @@ export function readQuestion(content) {
     const match = /^- \[([^\]]+)\]\(<([^>]+)>\)(?: (.*))?$/.exec(line)
     if (!match || !safeLink(match[2])) return null
     const [, title, url, summary = ''] = match
-    return { id: url, title, url, summary }
+    return { id: url, title, url, summary, demo: content.slice(0, index).includes('（所附示例资讯仅供演示。）') }
   })
   if (articles.includes(null)) return { text: content, articles: [] }
   return { text: content.slice(0, index), articles }

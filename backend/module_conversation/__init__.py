@@ -2,6 +2,7 @@
 
 from .src.convert.conversation_convert import conversation_to_vo
 from .src.model import Conversation
+from .src.service.conversation_flow import ChatUnavailableError, ConversationFlow
 from .src.service.conversation_service import ConversationService, PreparedTurn
 
 
@@ -16,6 +17,8 @@ __all__ = [
     "Conversation",
     "conversation_to_vo",
     "ConversationService",
+    "ConversationFlow",
+    "ChatUnavailableError",
     "PreparedTurn",
     "register_controllers",
 ]

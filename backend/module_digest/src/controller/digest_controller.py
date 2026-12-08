@@ -1,11 +1,10 @@
 import asyncio
 
-from flask import Blueprint, current_app, g, jsonify, request
-from werkzeug.exceptions import BadRequest, UnsupportedMediaType
+from flask import Blueprint, current_app, g, jsonify
 
 from module_agent import AgentService
 from module_source import PRESET_SOURCES, FeedError, normalize_url
-from moudles_common import PROVIDER_KEYS, ai_available, get_service, login_required
+from moudles_common import PROVIDER_KEYS, ai_available, get_service, json_body, login_required
 
 from ..service.digest_service import DigestService
 from ..service.generation_service import generate_digest
@@ -49,12 +48,7 @@ def rss_config():
 
 @digest_api.post("")
 def create_digest():
-    try:
-        data = request.get_json()
-    except (BadRequest, UnsupportedMediaType):
-        return jsonify(message="请提交合法的 JSON 对象"), 400
-    if not isinstance(data, dict):
-        return jsonify(message="请提交 JSON 对象"), 400
+    data = json_body()
     urls = data.get("urls", [])
     limit = data.get("limit", 10)
     mode = data.get("mode", "feed")

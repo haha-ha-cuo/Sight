@@ -1,4 +1,4 @@
-"""模块公共接口；跨模块调用仅从此处导入。"""
+"""文章对象与采集数据的公共接口。"""
 
 from .src.convert.article_convert import feed_article_to_vo
 from .src.dto import FeedArticle

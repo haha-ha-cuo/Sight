@@ -15,7 +15,7 @@ import feedparser
 import httpx
 from agentscope.message import TextBlock
 from agentscope.permission import PermissionBehavior, PermissionDecision
-from agentscope.tool import FunctionTool, ToolResponse
+from agentscope.tool import FunctionTool, ToolChunk
 
 from module_article import FeedArticle as Article
 from module_article import feed_article_to_vo
@@ -173,9 +173,9 @@ async def fetch_feed(url: str, limit: int) -> tuple[str, list[Article]]:
 def rss_tool(articles: list[Article]) -> FunctionTool:
     """将本次采集结果绑定到工具，模型不能请求其他 URL 或执行写操作。"""
 
-    async def read_rss_articles() -> ToolResponse:
+    async def read_rss_articles() -> ToolChunk:
         """读取本次请求采集的 RSS 文章，包含 ID、标题、原文链接和订阅摘要。"""
-        return ToolResponse(
+        return ToolChunk(
             content=[
                 TextBlock(
                     text=json.dumps([feed_article_to_vo(a) for a in articles], ensure_ascii=False)

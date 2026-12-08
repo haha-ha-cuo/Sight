@@ -11,6 +11,7 @@ from .src.service.feed_service import (
     rss_tool,
 )
 from .src.service.source_service import SourceService
+from .src.service.subscription_tools import SubscriptionTools
 
 
 def register_controllers(app):
@@ -24,6 +25,7 @@ __all__ = [
     "RssSource",
     "source_to_vo",
     "SourceService",
+    "SubscriptionTools",
     "PRESET_SOURCES",
     "FeedError",
     "normalize_url",

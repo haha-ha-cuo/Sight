@@ -2,10 +2,14 @@ import secrets
 from functools import wraps
 
 from flask import abort, g, request, session
+from werkzeug.exceptions import BadRequest, UnsupportedMediaType
 
 
 def json_body() -> dict:
-    data = request.get_json()
+    try:
+        data = request.get_json()
+    except (BadRequest, UnsupportedMediaType):
+        abort(400, description="请提交合法的 JSON 对象")
     if not isinstance(data, dict):
         abort(400, description="请提交 JSON 对象")
     return data

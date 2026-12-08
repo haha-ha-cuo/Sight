@@ -20,11 +20,13 @@ class MoudlesCommonTests(WorkspaceTestCase):
             return {"overview": "摘要", "articles": [], "demo": True}
 
         with patch(
-            "module_message.src.controller.message_controller.reply_to_conversation",
+            "module_conversation.src.service.conversation_flow.reply_to_conversation",
             side_effect=reply,
         ):
             self.assertEqual(
-                call(self.client, "POST", f"/api/message/{id}", {"content": "问题"}).status_code,
+                call(
+                    self.client, "POST", "/api/message", {"conversation_id": id, "content": "问题"}
+                ).status_code,
                 201,
             )
         with patch(

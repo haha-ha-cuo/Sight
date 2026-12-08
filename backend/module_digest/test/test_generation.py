@@ -40,6 +40,9 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
                 ["https://a.com/", "https://b.com/", "https://c.com/"], 20, "feed", False, CONFIG
             )
         self.assertEqual(len(result["articles"]), 3)
+        self.assertEqual(
+            {article["source_url"] for article in result["articles"]}, {"https://a.com/"}
+        )
         self.assertEqual(len(result["warnings"]), 1)
         self.assertEqual(result["sources"][2]["status"], "error")
 
@@ -105,6 +108,9 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
                 block = ToolCallBlock(id="read-1", name="read_rss_articles", input="{}")
             else:
                 received_data.extend(tool_results)
+                self.assertEqual(
+                    json.loads(tool_results[0].output[0].text)[0]["id"], articles[0].id
+                )
                 block = ToolCallBlock(
                     id="summary-1",
                     name="GenerateStructuredOutput",

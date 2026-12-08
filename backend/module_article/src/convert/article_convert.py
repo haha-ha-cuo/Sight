@@ -10,6 +10,7 @@ def feed_article_to_vo(article: FeedArticle) -> dict:
             "title",
             "url",
             "source",
+            "source_url",
             "published_at",
             "feed_summary",
             "summary",

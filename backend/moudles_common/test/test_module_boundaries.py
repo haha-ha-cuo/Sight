@@ -1,4 +1,4 @@
-"""验证九模块的公共接口边界，防止重构后再次穿透内部实现。"""
+"""验证业务模块的公共接口边界，防止重构后再次穿透内部实现。"""
 
 import ast
 import subprocess
@@ -16,6 +16,7 @@ MODULES = {
         "conversation",
         "task",
         "article",
+        "reading",
         "message",
         "digest",
         "digest_item",

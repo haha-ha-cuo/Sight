@@ -45,6 +45,7 @@ async def generate_digest(urls: list[str], limit: int, mode: str, demo: bool, co
         sources.append({"url": url, "name": name, "status": "ok", "count": len(collected)})
         for article in collected:
             if article.url not in seen:
+                article.source_url = None if demo else url
                 seen.add(article.url)
                 articles.append(article)
     if not any(source["status"] == "ok" for source in sources):

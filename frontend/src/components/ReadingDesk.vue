@@ -1,8 +1,11 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 
+import { t } from '../i18n'
 import { auth, conversationApi, digestApi, messageApi } from '../api'
+import { articleLinks } from '../markdown'
 import { downloadDigest, formatTime, questionWithReferences, readQuestion, safeLink } from '../reading'
+import MarkdownContent from './MarkdownContent.vue'
 import SightIcon from './SightIcon.vue'
 import WorkspaceDialog from './WorkspaceDialog.vue'
 
@@ -14,8 +17,8 @@ const props = defineProps({
   sources: { type: Array, required: true },
   active: { type: Boolean, required: true },
 })
-const emit = defineEmits(['digest', 'conversation', 'login', 'configure', 'history', 'agents'])
-const filter = ref('')
+const emit = defineEmits(['digest', 'conversation', 'login', 'configure', 'history', 'agents', 'read'])
+const filter = ref('agent')
 const query = ref('')
 const configOpen = ref(false)
 const sourcePicker = ref(false)
@@ -30,7 +33,7 @@ const current = ref(null)
 const messages = ref([])
 const question = ref('')
 const attached = ref([])
-const relatedOnly = ref(false)
+const relatedOnly = computed(() => filter.value === 'agent')
 const restored = ref(false)
 const sending = ref(false)
 const chatError = ref('')
@@ -45,21 +48,29 @@ const allSources = computed(() => [...new Map([
 const selectedAgent = computed(() => props.agents.find(({ id }) => id === agentId.value))
 const aiAvailable = computed(() => selectedAgent.value
   ? props.config?.providers?.[selectedAgent.value.provider] : props.config?.ai_available)
-const sources = computed(() => [...new Set(props.digest.articles.map((article) => article.source))])
 const displayedMessages = computed(() => messages.value.map((message) => ({
   ...message,
-  ...(message.role === 'user' ? readQuestion(message.content) : { text: message.content, articles: [] }),
+  ...(message.role === 'user' ? readQuestion(message.content) : { text: message.content, articles: articleLinks(message.content) }),
 })))
-const relatedArticles = computed(() => [...new Map(
-  displayedMessages.value.flatMap(({ articles }) => articles).map((article) => [article.url, article]),
-).values()])
+const digestArticles = computed(() => props.digest.articles.map((article) => ({ ...article, demo: props.digest.demo })))
+const relatedArticles = computed(() => {
+  const known = new Map(digestArticles.value.map((article) => [article.url, article]))
+  return [...new Map(displayedMessages.value.flatMap(({ articles }) => articles).map((article) => [
+    article.url, known.get(article.url) || article,
+  ])).values()]
+})
+const agentArticles = computed(() => current.value ? relatedArticles.value : props.digest.demo ? [] : digestArticles.value)
+const allArticles = computed(() => [...new Map([
+  ...digestArticles.value, ...relatedArticles.value,
+].map((article) => [article.url, article])).values()])
+const activeSource = computed(() => props.sources.find((source) => 'source:' + source.id === filter.value))
 const articles = computed(() => {
   const needle = query.value.trim().toLowerCase()
-  const list = relatedOnly.value ? relatedArticles.value : props.digest.articles
-  return list.filter((article) => (relatedOnly.value || !filter.value || article.source === filter.value)
+  const list = relatedOnly.value ? agentArticles.value : allArticles.value
+  return list.filter((article) => (!activeSource.value || safeLink(article.source_url) === safeLink(activeSource.value.url))
     && [article.title, article.summary, article.source].some((value) => value?.toLowerCase().includes(needle)))
 })
-const agentName = computed(() => current.value?.agent_name || selectedAgent.value?.name || '默认 Agent')
+const agentName = computed(() => current.value?.agent_name || selectedAgent.value?.name || t('默认 Agent'))
 const modelName = computed(() => current.value?.model || selectedAgent.value?.model || props.config?.model)
 
 watch(() => props.agents, (agents) => {
@@ -70,13 +81,20 @@ watch(allSources, (options) => {
   if (!selected.value.length && options.length) selected.value = [options[0].url]
 }, { immediate: true })
 function showNews() {
-  filter.value = ''
+  filter.value = 'all'
   query.value = ''
-  relatedOnly.value = false
   restored.value = false
 }
 
+function openArticle(article) {
+  if (article.demo) return
+  emit('read', article)
+}
+
 watch(() => props.digest, showNews)
+watch(() => props.sources, () => {
+  if (filter.value.startsWith('source:') && !activeSource.value) filter.value = 'all'
+})
 watch(() => props.active, (active) => {
   if (!active) {
     configOpen.value = false
@@ -127,7 +145,7 @@ function restore(data) {
   chatError.value = ''
   query.value = ''
   restored.value = Boolean(data)
-  relatedOnly.value = restored.value && relatedArticles.value.length > 0
+  filter.value = 'agent'
 }
 
 function forgetConversation(id) {
@@ -220,56 +238,61 @@ defineExpose({ restore, forgetConversation, showNews })
   <div class="split-layout reading-layout">
     <section class="news-column" aria-labelledby="news-heading" :aria-busy="generating">
       <header class="section-heading">
-        <div class="heading-with-count"><h1 id="news-heading">资讯动态</h1><span class="count">{{ digest.articles.length }}</span></div>
-        <button v-if="restored" class="text-button accent" type="button" @click="emit('history')">返回历史</button>
-        <button v-else class="icon-button" type="button" aria-label="阅读设置" @click="useSources"><SightIcon name="settings" /></button>
+        <div class="heading-with-count"><h1 id="news-heading">{{ t('资讯动态') }}</h1><span class="count">{{ articles.length }}</span></div>
+        <button v-if="restored" class="text-button accent" type="button" @click="emit('history')">{{ t('返回历史') }}</button>
+        <button v-else class="icon-button" type="button" :aria-label="t('阅读设置')" @click="useSources"><SightIcon name="settings" /></button>
       </header>
 
-      <div v-if="restored" class="filter-row">
-        <button type="button" :class="{ active: !relatedOnly }" :aria-pressed="!relatedOnly" @click="relatedOnly = false">全部资讯</button>
-        <button type="button" :class="{ active: relatedOnly }" :aria-pressed="relatedOnly" @click="relatedOnly = true">本次会话 {{ relatedArticles.length }}</button>
-      </div>
-      <div v-if="!relatedOnly" class="filter-row" aria-label="筛选来源">
-        <button type="button" :class="{ active: !filter }" :aria-pressed="!filter" @click="filter = ''">全部</button>
-        <button v-for="source in sources" :key="source" type="button"
-          :class="{ active: filter === source }" :aria-pressed="filter === source" @click="filter = source">
-          {{ source === '阮一峰的网络日志' ? '阮一峰' : source }}
+      <div class="filter-row" :aria-label="t('筛选文章清单')">
+        <button type="button" :class="{ active: relatedOnly }" :aria-pressed="relatedOnly" @click="filter = 'agent'">Agent</button>
+        <button type="button" :class="{ active: filter === 'all' }" :aria-pressed="filter === 'all'" @click="filter = 'all'">{{ t('全部') }}</button>
+        <button v-for="source in props.sources" :key="source.id" type="button"
+          :class="{ active: filter === 'source:' + source.id }" :aria-pressed="filter === 'source:' + source.id" @click="filter = 'source:' + source.id">
+          {{ source.name }}
         </button>
       </div>
-      <div v-else class="associated-heading">
-        <strong>{{ current?.title }}</strong><small>{{ relatedArticles.length }} 篇关联文章</small>
+      <div v-if="relatedOnly && current" class="associated-heading">
+        <strong>{{ current?.title }}</strong><small>{{ t('{count} 篇关联文章', { count: relatedArticles.length }) }}</small>
       </div>
 
       <label class="search-field">
         <SightIcon name="search" />
-        <input v-model="query" type="search" aria-label="在结果中查找" placeholder="在结果中查找" />
+        <input v-model="query" type="search" :aria-label="t('在结果中查找')" :placeholder="t('在结果中查找')" />
       </label>
-      <p v-if="generating" class="notice" role="status">正在读取订阅{{ mode === 'ai' ? '并生成摘要' : '' }}…</p>
+      <p v-if="generating" class="notice" role="status">{{ t(mode === 'ai' ? '正在读取订阅并生成摘要…' : '正在读取订阅…') }}</p>
       <p v-for="warning in digest.warnings" v-show="!relatedOnly" :key="warning" class="notice" role="status">{{ warning }}</p>
       <p v-if="!articles.length && !generating" class="empty-result">
-        {{ query ? '没有匹配的资讯。' : relatedOnly ? '本次会话暂无关联文章。' : '本次阅读清单暂无文章。' }}
+        {{ query ? t('没有匹配的资讯。') : activeSource ? t('当前结果中没有来自该订阅的文章，可在阅读设置中选择该订阅生成清单。') : relatedOnly ? t('Agent 尚未列出文章。可以生成阅读清单，或在对话中让 Agent 列出文章链接。') : t('本次阅读清单暂无文章。') }}
       </p>
       <article v-for="article in articles" :key="article.id" class="news-story">
-        <div class="story-meta">
-          <span>{{ article.source || '会话关联文章' }}</span>
-          <time v-if="article.published_at" :datetime="article.published_at">{{ formatTime(article.published_at, { hour: '2-digit', minute: '2-digit', ...(digest.demo ? { timeZone: 'Asia/Shanghai' } : {}) }) }}</time>
+        <div class="story-content">
+          <div class="story-meta">
+            <span>{{ article.source || t('会话关联文章') }}</span>
+            <time v-if="article.published_at" :datetime="article.published_at">{{ formatTime(article.published_at, { hour: '2-digit', minute: '2-digit', ...(article.demo ? { timeZone: 'Asia/Shanghai' } : {}) }) }}</time>
+          </div>
+          <h2>
+            <a v-if="safeLink(article.url)" :href="safeLink(article.url)"
+              target="_blank" rel="noopener noreferrer" @click="openArticle(article)" @auxclick.middle="openArticle(article)">{{ article.title }}</a>
+            <template v-else>{{ article.title }}</template>
+          </h2>
+          <p>{{ article.summary }}</p>
+          <div class="story-actions">
+            <button class="text-button accent" type="button" :disabled="sending || attached.some(({ id }) => id === article.id)" @click="attach(article)">
+              {{ attached.some(({ id }) => id === article.id) ? t('已加入对话') : t('加入对话') }}
+            </button>
+            <span v-if="article.summary_kind === 'ai'">{{ t('AI 摘要') }}</span>
+          </div>
         </div>
-        <h2>
-          <a v-if="safeLink(article.url) && (!digest.demo || relatedOnly)" :href="safeLink(article.url)"
-            target="_blank" rel="noopener noreferrer">{{ article.title }}</a>
-          <template v-else>{{ article.title }}</template>
-        </h2>
-        <p>{{ article.summary }}</p>
-        <div class="story-actions">
-          <button class="text-button accent" type="button" :disabled="sending || attached.some(({ id }) => id === article.id)" @click="attach(article)">
-            {{ attached.some(({ id }) => id === article.id) ? '已加入对话' : '加入对话' }}
-          </button>
-          <span v-if="article.summary_kind === 'ai'">AI 摘要</span>
-        </div>
+        <a v-if="safeLink(article.url)" class="icon-button article-link" :href="safeLink(article.url)"
+          :aria-label="t(article.demo ? '访问来源站点：{title}' : '阅读原文：{title}', { title: article.title })"
+          :title="article.demo ? t('访问来源站点（示例内容）') : t('阅读原文')"
+          target="_blank" rel="noopener noreferrer" @click="openArticle(article)" @auxclick.middle="openArticle(article)">
+          <SightIcon name="external" />
+        </a>
       </article>
       <footer v-if="!relatedOnly" class="news-footer">
-        <span>{{ digest.demo ? '示例内容 · 非实时新闻' : (digest.mode === 'ai' ? 'AI 中文摘要' : '订阅摘要') + (digest.id ? ' · 已保存' : '') }}</span>
-        <button class="text-button" type="button" @click="downloadDigest(digest)">导出 Markdown</button>
+        <span>{{ digest.demo ? t('示例内容 · 非实时新闻') : (digest.mode === 'ai' ? t('AI 中文摘要') : t('订阅摘要')) + (digest.id ? ' · ' + t('已保存') : '') }}</span>
+        <button class="text-button" type="button" @click="downloadDigest(digest)">{{ t('导出 Markdown') }}</button>
       </footer>
     </section>
 
@@ -277,88 +300,86 @@ defineExpose({ restore, forgetConversation, showNews })
       <header class="agent-heading">
         <div class="heading-with-count"><SightIcon name="agent" /><h2 id="chat-heading">{{ agentName }}</h2></div>
         <div class="agent-actions">
-          <button v-if="current" class="text-button" type="button" :disabled="sending" @click="startChat">新对话</button>
-          <button class="icon-button" type="button" aria-label="管理 Agent" @click="emit('agents')"><SightIcon name="settings" /></button>
+          <button v-if="current" class="text-button" type="button" :disabled="sending" @click="startChat">{{ t('新对话') }}</button>
+          <button class="icon-button" type="button" :aria-label="t('管理 Agent')" @click="emit('agents')"><SightIcon name="settings" /></button>
         </div>
         <small v-if="modelName">{{ modelName }}</small>
       </header>
       <div v-if="!messages.length" class="prompt-suggestions">
-        <h3>从一个问题开始</h3>
-        <button v-for="prompt in ['今日要闻', 'AI 与开发工具', '本周开源精选']" :key="prompt" class="prompt-button"
+        <h3>{{ t('从一个问题开始') }}</h3>
+        <button v-for="prompt in [t('今日要闻'), t('AI 与开发工具'), t('本周开源精选')]" :key="prompt" class="prompt-button"
           type="button" :disabled="sending" @click="addPrompt(prompt)">{{ prompt }}<SightIcon name="arrow" /></button>
       </div>
-      <div v-else ref="chatLog" class="chat-log" role="log" aria-label="对话消息">
+      <div v-else ref="chatLog" class="chat-log" role="log" :aria-label="t('对话消息')">
         <article v-for="message in displayedMessages" :key="message.id" class="chat-message" :class="message.role">
-          <strong>{{ message.role === 'user' ? '你' : agentName }}</strong>
-          <p>{{ message.text }}</p>
-          <small v-if="message.articles.length">关联 {{ message.articles.length }} 篇文章</small>
+          <strong>{{ message.role === 'user' ? t('你') : agentName }}</strong>
+          <MarkdownContent v-if="message.role === 'assistant'" :content="message.text" />
+          <p v-else>{{ message.text }}</p>
+          <small v-if="message.articles.length">{{ t('关联 {count} 篇文章', { count: message.articles.length }) }}</small>
         </article>
       </div>
 
       <form class="composer" @submit.prevent="send">
-        <div v-if="attached.length" class="attachment-list" aria-label="本条消息关联文章">
+        <div v-if="attached.length" class="attachment-list" :aria-label="t('本条消息关联文章')">
           <button v-for="article in attached" :key="article.id" :disabled="sending" class="attachment" type="button"
-            :aria-label="'移除 ' + article.title" @click="attached = attached.filter(({ id }) => id !== article.id)">
+            :aria-label="t('移除 {title}', { title: article.title })" @click="attached = attached.filter(({ id }) => id !== article.id)">
             <span>{{ article.title }}</span><SightIcon name="close" />
           </button>
         </div>
-        <textarea ref="composer" v-model="question" rows="3" maxlength="6000" aria-label="向 Agent 提问"
-          :placeholder="current ? '继续提问，输入 @ 添加订阅源' : '想了解什么？输入 @ 添加订阅源'"
+        <textarea ref="composer" v-model="question" rows="3" maxlength="6000" :aria-label="t('向 Agent 提问')"
+          :placeholder="current ? t('继续提问，输入 @ 添加订阅源') : t('想了解什么？输入 @ 添加订阅源')"
           :disabled="sending" @input="onQuestionInput" @keydown.esc.stop="sourcePicker = false"
           @keydown.ctrl.enter.prevent="send" @keydown.meta.enter.prevent="send" />
         <div v-if="sourcePicker" class="source-picker">
-          <p v-if="!allSources.length" class="muted">暂时没有可用订阅源。</p>
+          <p v-if="!allSources.length" class="muted">{{ t('暂时没有可用订阅源。') }}</p>
           <button v-for="source in allSources" :key="source.url" type="button" class="text-button" @click="pickSource(source)">
             <SightIcon name="rss" />{{ source.name }}
           </button>
         </div>
-        <p v-if="chatError" class="notice error" role="alert">{{ chatError }}</p>
-        <p v-if="sending" class="muted" role="status">Agent 正在回复…</p>
+        <p v-if="chatError" class="notice error" role="alert">{{ t(chatError) }}</p>
+        <p v-if="sending" class="muted" role="status">{{ t('Agent 正在回复…') }}</p>
         <div class="composer-actions">
-          <span class="mode-label"><SightIcon name="chat" />提问</span>
-          <button type="button" class="text-button" :disabled="sending" @click="useSources"><SightIcon name="rss" />全部订阅</button>
+          <span class="mode-label"><SightIcon name="chat" />{{ t('提问') }}</span>
+          <button type="button" class="text-button" :disabled="sending" @click="useSources"><SightIcon name="rss" />{{ t('全部订阅') }}</button>
           <label v-if="!current && agents.length" class="composer-agent">
-            <select v-model="agentId" :disabled="sending" aria-label="选择 Agent">
+            <select v-model="agentId" :disabled="sending" :aria-label="t('选择 Agent')">
               <option v-for="agent in agents" :key="agent.id" :value="agent.id">{{ agent.name }}</option>
             </select>
           </label>
-          <button v-else-if="!auth.user" class="text-button composer-agent" type="button" @click="emit('login')">登录</button>
-          <button type="submit" class="send-button" aria-label="发送" :disabled="sending || !question.trim()"><SightIcon name="send" /></button>
+          <button v-else-if="!auth.user" class="text-button composer-agent" type="button" @click="emit('login')">{{ t('登录') }}</button>
+          <button type="submit" class="send-button" :aria-label="t('发送')" :disabled="sending || !question.trim()"><SightIcon name="send" /></button>
         </div>
       </form>
     </section>
 
-    <WorkspaceDialog v-if="configOpen" label="生成阅读清单" @close="configOpen = false">
+    <WorkspaceDialog v-if="configOpen" :label="t('生成阅读清单')" @close="configOpen = false">
       <div class="section-heading">
-        <h2>生成阅读清单</h2>
-        <button class="icon-button" type="button" aria-label="关闭阅读设置" @click="configOpen = false"><SightIcon name="close" /></button>
+        <h2>{{ t('生成阅读清单') }}</h2>
+        <button class="icon-button" type="button" :aria-label="t('关闭阅读设置')" @click="configOpen = false"><SightIcon name="close" /></button>
       </div>
-      <p v-if="configError" class="notice error" role="alert">{{ configError }}
-        <button class="text-button accent" type="button" @click="emit('configure')">重试</button>
+      <p v-if="configError" class="notice error" role="alert">{{ t(configError) }}
+        <button class="text-button accent" type="button" @click="emit('configure')">{{ t('重试') }}</button>
       </p>
-      <p v-if="generationError" class="notice error" role="alert">{{ generationError }}</p>
+      <p v-if="generationError" class="notice error" role="alert">{{ t(generationError) }}</p>
       <form class="stacked-form" @submit.prevent="generate">
         <fieldset :disabled="generating">
-          <legend>选择信息源 <small>最多 {{ config?.max_sources || 5 }} 个</small></legend>
+          <legend>{{ t('选择信息源') }} <small>{{ t('最多 {count} 个', { count: config?.max_sources || 5 }) }}</small></legend>
           <label v-for="source in allSources" :key="source.url" class="checkbox-row">
             <input v-model="selected" type="checkbox" :value="source.url" />{{ source.name }}
           </label>
         </fieldset>
-        <label>自定义 RSS / Atom 地址
-          <textarea v-model="customUrls" rows="2" placeholder="每行一个地址" :disabled="generating" />
+        <label>{{ t('自定义 RSS / Atom 地址') }} <textarea v-model="customUrls" rows="2" :placeholder="t('每行一个地址')" :disabled="generating" />
         </label>
-        <label>显示条数
-          <select v-model.number="limit" :disabled="generating">
-            <option v-for="count in [5, 10, 20]" :key="count" :value="count">{{ count }} 条</option>
+        <label>{{ t('显示条数') }} <select v-model.number="limit" :disabled="generating">
+            <option v-for="count in [5, 10, 20]" :key="count" :value="count">{{ t('{count} 条', { count }) }}</option>
           </select>
         </label>
-        <label>摘要方式
-          <select v-model="mode" :disabled="generating">
-            <option value="feed">订阅自带摘要</option>
-            <option value="ai" :disabled="!aiAvailable">AI 中文摘要{{ aiAvailable ? '' : ' · 待配置' }}</option>
+        <label>{{ t('摘要方式') }} <select v-model="mode" :disabled="generating">
+            <option value="feed">{{ t('订阅自带摘要') }}</option>
+            <option value="ai" :disabled="!aiAvailable">{{ t('AI 中文摘要') }}{{ aiAvailable ? '' : ' · ' + t('待配置') }}</option>
           </select>
         </label>
-        <button class="primary" type="submit" :disabled="generating">{{ generating ? '正在生成…' : '生成阅读清单' }}</button>
+        <button class="primary" type="submit" :disabled="generating">{{ generating ? t('正在生成…') : t('生成阅读清单') }}</button>
       </form>
     </WorkspaceDialog>
   </div>

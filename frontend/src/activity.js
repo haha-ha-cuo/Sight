@@ -1,4 +1,6 @@
-export function activityEntries(conversations, digests) {
+import { t } from './i18n'
+
+export function activityEntries(conversations, digests, articles = []) {
   return [
     ...conversations.map((chat) => ({
       id: chat.id,
@@ -11,8 +13,14 @@ export function activityEntries(conversations, digests) {
       id: digest.id,
       type: 'digest',
       title: digest.overview,
-      detail: (digest.demo ? '示例清单 · ' : '') + digest.count + ' 篇文章',
+      detail: (digest.demo ? t('示例清单') + ' · ' : '') + t('{count} 篇文章', { count: digest.count }),
       time: digest.created_at,
+    })),
+    ...articles.map((article) => ({
+      ...article,
+      type: 'article',
+      detail: article.source + ' · ' + t('已读'),
+      time: article.read_at,
     })),
   ].sort((left, right) => Date.parse(right.time) - Date.parse(left.time))
 }

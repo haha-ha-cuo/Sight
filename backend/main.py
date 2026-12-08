@@ -9,6 +9,7 @@ import module_agent
 import module_conversation
 import module_digest
 import module_message
+import module_reading
 import module_source
 import module_user
 import moudles_common
@@ -44,6 +45,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     for module in (
         module_user,
         module_agent,
+        module_reading,
         module_source,
         module_conversation,
         module_message,

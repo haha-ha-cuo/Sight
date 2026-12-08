@@ -20,7 +20,7 @@ def init_accounts(app):
             if g.user is None:
                 session.clear()
         if request.method in {"POST", "PUT", "PATCH", "DELETE"} and (
-            request.blueprint in {"user", "agent", "conversation", "message", "source"}
+            request.blueprint in {"user", "agent", "reading", "conversation", "message", "source"}
             or (g.user and request.blueprint == "digest")
         ):
             expected = session.get("csrf_token", "")

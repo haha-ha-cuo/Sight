@@ -13,9 +13,13 @@ class ModuleMessageTests(WorkspaceTestCase):
     def test_chat_saves_pair_and_replays_history(self):
         id = self.new_chat()
         mock = AsyncMock(return_value="这是助手的回复。")
-        with patch("module_message.src.controller.message_controller.reply_to_conversation", mock):
-            first = call(self.client, "POST", f"/api/message/{id}", {"content": "第一问"})
-            second = call(self.client, "POST", f"/api/message/{id}", {"content": "第二问"})
+        with patch("module_conversation.src.service.conversation_flow.reply_to_conversation", mock):
+            first = call(
+                self.client, "POST", "/api/message", {"conversation_id": id, "content": "第一问"}
+            )
+            second = call(
+                self.client, "POST", "/api/message", {"conversation_id": id, "content": "第二问"}
+            )
         self.assertEqual(first.status_code, 201)
         self.assertEqual(second.status_code, 201)
         self.assertEqual(mock.call_args_list[0].args[2], [])
@@ -30,10 +34,12 @@ class ModuleMessageTests(WorkspaceTestCase):
     def test_chat_failure_does_not_save_partial_turn(self):
         id = self.new_chat()
         with patch(
-            "module_message.src.controller.message_controller.reply_to_conversation",
+            "module_conversation.src.service.conversation_flow.reply_to_conversation",
             new=AsyncMock(side_effect=RuntimeError("secret response")),
         ):
-            response = call(self.client, "POST", f"/api/message/{id}", {"content": "你好"})
+            response = call(
+                self.client, "POST", "/api/message", {"conversation_id": id, "content": "你好"}
+            )
         self.assertEqual(response.status_code, 503)
         self.assertNotIn("secret response", response.get_data(as_text=True))
         self.assertEqual(self.client.get(f"/api/conversation/{id}").json["messages"], [])
@@ -41,7 +47,9 @@ class ModuleMessageTests(WorkspaceTestCase):
     def test_chat_requires_provider_key(self):
         self.app.config["DEEPSEEK_API_KEY"] = ""
         id = self.new_chat()
-        response = call(self.client, "POST", f"/api/message/{id}", {"content": "你好"})
+        response = call(
+            self.client, "POST", "/api/message", {"conversation_id": id, "content": "你好"}
+        )
         self.assertEqual(response.status_code, 503)
         self.assertEqual(self.client.get(f"/api/conversation/{id}").json["messages"], [])
 
@@ -54,10 +62,12 @@ class ModuleMessageTests(WorkspaceTestCase):
             return "迟到的回复"
 
         with patch(
-            "module_message.src.controller.message_controller.reply_to_conversation",
+            "module_conversation.src.service.conversation_flow.reply_to_conversation",
             side_effect=delete_during_inference,
         ):
-            response = call(self.client, "POST", f"/api/message/{id}", {"content": "问题"})
+            response = call(
+                self.client, "POST", "/api/message", {"conversation_id": id, "content": "问题"}
+            )
         self.assertEqual(response.status_code, 409)
         with Session(self.app.extensions["sight_engine"]) as db:
             self.assertEqual(db.scalar(select(func.count()).select_from(Message)), 0)
@@ -66,7 +76,7 @@ class ModuleMessageTests(WorkspaceTestCase):
         id = self.new_chat()
         with (
             patch(
-                "module_message.src.controller.message_controller.reply_to_conversation",
+                "module_conversation.src.service.conversation_flow.reply_to_conversation",
                 new=AsyncMock(return_value="回复"),
             ),
             patch(
@@ -74,7 +84,9 @@ class ModuleMessageTests(WorkspaceTestCase):
                 side_effect=SQLAlchemyError("private detail"),
             ),
         ):
-            response = call(self.client, "POST", f"/api/message/{id}", {"content": "问题"})
+            response = call(
+                self.client, "POST", "/api/message", {"conversation_id": id, "content": "问题"}
+            )
         self.assertEqual(response.status_code, 503)
         self.assertNotIn("private detail", response.get_data(as_text=True))
         with Session(self.app.extensions["sight_engine"]) as db:
@@ -97,9 +109,11 @@ class ModuleMessageTests(WorkspaceTestCase):
             return "迟到的回复"
 
         with patch(
-            "module_message.src.controller.message_controller.reply_to_conversation",
+            "module_conversation.src.service.conversation_flow.reply_to_conversation",
             side_effect=another_turn,
         ):
-            response = call(self.client, "POST", f"/api/message/{id}", {"content": "你好"})
+            response = call(
+                self.client, "POST", "/api/message", {"conversation_id": id, "content": "你好"}
+            )
         self.assertEqual(response.status_code, 409)
         self.assertEqual(len(self.client.get(f"/api/conversation/{id}").json["messages"]), 2)

@@ -1,4 +1,4 @@
-"""类图中的文章对象；持久化由调用方负责。"""
+"""采集文章的目标领域对象。"""
 
 from dataclasses import dataclass
 from datetime import datetime

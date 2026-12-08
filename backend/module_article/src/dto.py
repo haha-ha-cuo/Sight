@@ -11,3 +11,4 @@ class FeedArticle:
     feed_summary: str
     summary: str
     summary_kind: str = "feed"
+    source_url: str | None = None

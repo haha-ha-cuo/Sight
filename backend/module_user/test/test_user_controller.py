@@ -46,7 +46,7 @@ class ModuleUserTests(WorkspaceTestCase):
             "/api/agent",
             "/api/source",
             "/api/conversation",
-            "/api/message/example",
+            "/api/message",
             "/api/user/logout",
             "/api/digest",
         ):
@@ -88,6 +88,12 @@ class ModuleUserTests(WorkspaceTestCase):
             self.assertEqual(call(bob, "DELETE", path).status_code, 404)
         self.assertEqual(
             call(bob, "POST", "/api/conversation", {"agent_id": self.agent["id"]}).status_code, 404
+        )
+        self.assertEqual(
+            call(
+                bob, "POST", "/api/message", {"conversation_id": chat_id, "content": "你好"}
+            ).status_code,
+            404,
         )
         self.assertEqual(
             call(
