@@ -23,14 +23,14 @@ class DigestBuilderTests(unittest.TestCase):
         }
 
     def test_digest_preserves_selected_order_and_article_links(self):
-        digest, items, links = build_digest_objects(
+        digest, items = build_digest_objects(
             self.task, self.articles, self.result, "清单", self.now
         )
         self.assertEqual(digest.task_id, self.task.id)
         self.assertEqual([i.article_id for i in items], [a.id for a in reversed(self.articles)])
         self.assertEqual([i.position for i in items], [1, 2])
         self.assertTrue(all(i.digest_id == digest.id for i in items))
-        self.assertEqual(links, [(self.task.id, a.id) for a in self.articles])
+        self.assertEqual(digest.user_id, self.task.user_id)
 
     def test_duplicate_unknown_articles_and_inactive_task_rejected(self):
         selected = self.result["articles"][0]

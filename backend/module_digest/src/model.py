@@ -20,7 +20,7 @@ class DigestRecord(Base):
 @dataclass(frozen=True)
 class Digest:
     id: str
-    user_id: str
+    user_id: str | None
     task_id: str
     title: str
     overview: str

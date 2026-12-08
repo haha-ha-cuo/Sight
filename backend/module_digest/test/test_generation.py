@@ -7,11 +7,13 @@ from agentscope.message import ToolCallBlock, ToolResultBlock
 from agentscope.model import ChatResponse, DeepSeekChatModel
 
 from module_digest import generate_digest
+from module_digest.src.convert.digest_convert import generation_to_vo
 from module_digest.src.service.agent_factory import create_rss_agent
 from module_source.src.service.feed_service import (
     FeedError,
     parse_feed,
 )
+from module_task import create_task
 
 DEMO = Path(__file__).parents[2].joinpath("module_digest/demo.xml").read_bytes()
 CONFIG = {
@@ -30,13 +32,26 @@ ATOM = b"""<?xml version="1.0"?>
 
 
 class GenerationTests(unittest.IsolatedAsyncioTestCase):
+    async def generate(self, urls, limit, mode, demo, config):
+        task = create_task(
+            None,
+            "",
+            {"limit": limit, "mode": mode, "demo": demo},
+            {},
+            [{"url": url} for url in (["demo"] if demo else urls)],
+        )
+        self.last_task = task
+        result = await generate_digest(task, config)
+        self.last_generation = result
+        return generation_to_vo(result)
+
     async def test_partial_failure_and_cross_source_deduplication(self):
         parsed = parse_feed(DEMO, "https://example.com/", 3)
         with patch(
             "module_digest.src.service.generation_service.fetch_feed",
             new=AsyncMock(side_effect=[parsed, parsed, FeedError("超时")]),
         ):
-            result = await generate_digest(
+            result = await self.generate(
                 ["https://a.com/", "https://b.com/", "https://c.com/"], 20, "feed", False, CONFIG
             )
         self.assertEqual(len(result["articles"]), 3)
@@ -52,7 +67,9 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
             new=AsyncMock(side_effect=FeedError("超时")),
         ):
             with self.assertRaises(FeedError):
-                await generate_digest(["https://example.com/"], 10, "feed", False, CONFIG)
+                await self.generate(["https://example.com/"], 10, "feed", False, CONFIG)
+        self.assertEqual(self.last_task.status, "failed")
+        self.assertIsNotNone(self.last_task.finished_at)
 
     async def test_empty_feed_skips_model(self):
         with (
@@ -62,7 +79,7 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
             ),
             patch("module_digest.src.service.generation_service.create_rss_agent") as factory,
         ):
-            result = await generate_digest(["https://example.com/"], 10, "ai", False, CONFIG)
+            result = await self.generate(["https://example.com/"], 10, "ai", False, CONFIG)
         self.assertEqual(result["articles"], [])
         factory.assert_not_called()
 
@@ -71,7 +88,7 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
             "module_digest.src.service.generation_service.create_rss_agent",
             side_effect=RuntimeError("provider failed"),
         ):
-            result = await generate_digest([], 1, "ai", True, CONFIG)
+            result = await self.generate([], 1, "ai", True, CONFIG)
         self.assertEqual(result["mode"], "feed")
         self.assertEqual(len(result["warnings"]), 1)
         self.assertEqual(result["articles"][0]["summary_kind"], "feed")
@@ -85,7 +102,7 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
         with patch(
             "module_digest.src.service.generation_service.create_rss_agent", return_value=agent
         ):
-            result = await generate_digest([], 1, "ai", True, CONFIG)
+            result = await self.generate([], 1, "ai", True, CONFIG)
         self.assertEqual(result["mode"], "feed")
         self.assertTrue(result["warnings"])
 
@@ -121,6 +138,7 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
                                 {
                                     "article_id": articles[0].id,
                                     "summary": "通过 RSS 验证采集与展示链路。",
+                                    "reason": "符合阅读需求",
                                 }
                             ],
                         }
@@ -134,7 +152,7 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
                 "module_digest.src.service.generation_service.create_rss_agent", return_value=agent
             ),
         ):
-            result = await generate_digest([], 1, "ai", True, CONFIG)
+            result = await self.generate([], 1, "ai", True, CONFIG)
         self.assertTrue(received_data)
         self.assertEqual(result["mode"], "ai")
         self.assertEqual(result["warnings"], [])

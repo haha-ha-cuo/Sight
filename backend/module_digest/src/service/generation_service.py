@@ -1,39 +1,57 @@
-"""请求内编排：采集 → URL 去重 → 可选 AI 摘要 → 返回。"""
+"""单次任务：采集文章、筛选与摘要、构造清单及条目；不访问数据库。"""
 
 import asyncio
 import logging
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
 from agentscope.message import Msg, TextBlock
 
-from module_article import feed_article_to_vo
+from module_article import article_to_vo
 from module_source import FeedError, fetch_feed, parse_feed
+from module_task import GenerationTask, update_task_state
 
-from ..dto import DigestSummary
+from ..dto import DigestGeneration, DigestSummary
 from .agent_factory import create_rss_agent
+from .digest_builder import build_digest_objects
 
 logger = logging.getLogger(__name__)
 
 
-async def generate_digest(urls: list[str], limit: int, mode: str, demo: bool, config: dict) -> dict:
-    """API 调用接口：输入已校验的采集参数，返回可序列化清单，不访问数据库。
+async def generate_digest(task: GenerationTask, config: dict) -> DigestGeneration:
+    """执行已固化输入的任务；失败任务仅在当前请求内标记，不建立后台队列。"""
+    update_task_state(task, "start", [], datetime.now(UTC))
+    try:
+        generation = await _generate(task, config)
+    except Exception as exc:
+        issue = str(exc) if isinstance(exc, FeedError) else "清单生成失败"
+        update_task_state(task, "failure", [issue], datetime.now(UTC))
+        raise
+    update_task_state(task, "success", generation.warnings, datetime.now(UTC))
+    return generation
 
-    全部源失败抛出 FeedError；部分源或 AI 失败在结果 warnings 中反馈。
-    """
+
+async def _generate(task: GenerationTask, config: dict) -> DigestGeneration:
+    limit = task.rules_snapshot["limit"]
+    mode = task.rules_snapshot["mode"]
+    demo = task.rules_snapshot["demo"]
     sources, articles, warnings = [], [], []
+    # 候选集独立于最终展示数，最多 20 篇，按来源顺序稳定去重。
     if demo:
-        name, collected = parse_feed(
-            (Path(__file__).parents[2] / "demo.xml").read_bytes(), "https://example.com/", limit
+        result = parse_feed(
+            (Path(__file__).parents[2] / "demo.xml").read_bytes(), "https://example.com/", 20
         )
-        batches = [("demo", (name, collected))]
+        batches = [(task.sources_snapshot[0], result)]
     else:
         results = await asyncio.gather(
-            *(fetch_feed(url, limit) for url in urls), return_exceptions=True
+            *(fetch_feed(source["url"], 20) for source in task.sources_snapshot),
+            return_exceptions=True,
         )
-        batches = list(zip(urls, results, strict=True))
+        batches = list(zip(task.sources_snapshot, results, strict=True))
     seen = set()
-    for url, result in batches:
+    for source, result in batches:
+        url = source["url"]
         if isinstance(result, Exception):
             if not isinstance(result, FeedError):
                 logger.error("Unexpected RSS error", exc_info=result)
@@ -45,50 +63,61 @@ async def generate_digest(urls: list[str], limit: int, mode: str, demo: bool, co
         sources.append({"url": url, "name": name, "status": "ok", "count": len(collected)})
         for article in collected:
             if article.url not in seen:
-                article.source_url = None if demo else url
                 seen.add(article.url)
-                articles.append(article)
+                articles.append(
+                    replace(article, source_id=source["id"], source_url=None if demo else url)
+                )
     if not any(source["status"] == "ok" for source in sources):
         raise FeedError("所有信息源均抓取失败。" + "；".join(warnings))
-    articles = articles[:limit]
-    overview = f"本次读取 {len(sources)} 个信息源，去重后展示 {len(articles)} 条内容。"
+    articles = articles[:20]
+    selected = [article_to_vo(article) for article in articles[:limit]]
+    overview = f"本次读取 {len(sources)} 个信息源，去重后展示 {len(selected)} 条内容。"
     actual_mode = "feed"
     if mode == "ai" and articles:
         try:
             agent = create_rss_agent(config, articles)
+            prompt = (
+                f"请按阅读需求选择并排序最多 {limit} 篇文章，生成中文摘要和入选理由。"
+                f"没有符合需求的文章时返回空清单并说明。阅读需求：{task.requirement or '综合重要资讯'}"
+            )
             async with asyncio.timeout(90):
                 reply = await agent.reply(
-                    Msg(
-                        name="user",
-                        role="user",
-                        content=[TextBlock(text="请读取本次 RSS 文章并生成中文摘要。")],
-                    ),
+                    Msg(name="user", role="user", content=[TextBlock(text=prompt)]),
                     structured_schema=DigestSummary,
                 )
             summary = DigestSummary.model_validate(reply.structured_output)
-            by_id = {item.article_id: item.summary.strip() for item in summary.articles}
+            ids = [item.article_id for item in summary.articles]
             if (
-                len(by_id) != len(summary.articles)
-                or set(by_id) != {article.id for article in articles}
-                or not all(by_id.values())
+                len(ids) > limit
+                or len(ids) != len(set(ids))
+                or not set(ids) <= {article.id for article in articles}
                 or not summary.overview.strip()
+                or any(
+                    not item.summary.strip() or not item.reason.strip() for item in summary.articles
+                )
             ):
-                raise ValueError("摘要文章 ID 不匹配或内容为空")
-            for article in articles:
-                article.summary = by_id[article.id]
-                article.summary_kind = "ai"
-            overview = summary.overview
+                raise ValueError("筛选结果包含无效文章或内容")
+            selected = [
+                {
+                    "id": item.article_id,
+                    "summary": item.summary.strip(),
+                    "reason": item.reason.strip(),
+                    "score": item.score,
+                    "summary_kind": "ai",
+                }
+                for item in summary.articles
+            ]
+            overview = summary.overview.strip()
             actual_mode = "ai"
         except Exception:
-            # 不向页面暴露服务商响应或密钥；仍保留已成功采集的内容。
-            logger.warning("AI summary failed; returning feed summaries")
-            warnings.append("AI 摘要暂不可用，已展示原始订阅摘要，请检查模型配置或稍后重试。")
-    return {
-        "generated_at": datetime.now(UTC).isoformat(),
-        "mode": actual_mode,
-        "demo": demo,
-        "overview": overview,
-        "articles": [feed_article_to_vo(article) for article in articles],
-        "sources": sources,
-        "warnings": warnings,
-    }
+            logger.warning("AI selection failed; returning feed summaries")
+            warnings.append("AI 筛选与摘要暂不可用，已按来源顺序展示订阅摘要，未执行偏好筛选。")
+    now = datetime.now(UTC)
+    digest, items = build_digest_objects(
+        task,
+        articles,
+        {"articles": selected, "overview": overview},
+        task.requirement[:80] or "资讯阅读清单",
+        now,
+    )
+    return DigestGeneration(task, digest, articles, items, sources, warnings, actual_mode, demo)

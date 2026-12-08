@@ -2,12 +2,11 @@ import asyncio
 
 from flask import Blueprint, current_app, g, jsonify
 
-from module_agent import AgentService
 from module_source import PRESET_SOURCES, FeedError, normalize_url
 from moudles_common import PROVIDER_KEYS, ai_available, get_service, json_body, login_required
 
+from ..service.digest_generation_service import DigestGenerationService, DigestUnavailableError
 from ..service.digest_service import DigestService
-from ..service.generation_service import generate_digest
 
 digest_api = Blueprint("digest", __name__, url_prefix="/api/digest")
 
@@ -70,33 +69,33 @@ def create_digest():
         urls = list(dict.fromkeys(normalize_url(url) for url in urls))
     except FeedError as exc:
         return jsonify(message=str(exc)), 400
-    config = dict(current_app.config)
-    if data.get("agent_id") is not None:
+    agent_id = data.get("agent_id")
+    if agent_id is not None:
         if not g.user:
             return jsonify(message="请先登录后选择自己的 Agent"), 401
-        if not isinstance(data["agent_id"], str):
-            return jsonify(message="agent_id 必须是字符串"), 400
-        profile = get_service(AgentService).get_agent(g.user["id"], data["agent_id"])
-        config.update(
-            SIGHT_PROVIDER=profile["provider"],
-            SIGHT_MODEL=profile["model"],
-            SIGHT_INSTRUCTIONS=profile["system_prompt"],
-        )
-    if mode == "ai" and not ai_available(config):
-        key = PROVIDER_KEYS.get(config["SIGHT_PROVIDER"])
-        message = (
-            f"AI 摘要尚未配置，请设置 {key} 或使用订阅摘要模式"
-            if key
-            else "SIGHT_PROVIDER 仅支持 deepseek 或 dashscope"
-        )
-        return jsonify(message=message), 503
-    user_id = g.user["id"] if g.user else None
-    if user_id:
-        get_service(DigestService).release_for_inference()
+        if not isinstance(agent_id, str) or not 1 <= len(agent_id) <= 32:
+            return jsonify(message="agent_id 必须为 1–32 字符的字符串"), 400
+    requirement = data.get("requirement", "")
+    if not isinstance(requirement, str) or len(requirement.strip()) > 1000:
+        return jsonify(message="阅读需求必须为不超过 1000 字的字符串"), 400
+    requirement = requirement.strip()
+    if requirement and mode != "ai":
+        return jsonify(message="按阅读需求筛选需要选择 AI 模式"), 400
     try:
-        result = asyncio.run(generate_digest(urls, limit, mode, demo, config))
+        result = asyncio.run(
+            get_service(DigestGenerationService).create_digest(
+                g.user["id"] if g.user else None,
+                urls,
+                limit,
+                mode,
+                demo,
+                agent_id,
+                requirement,
+                dict(current_app.config),
+            )
+        )
     except FeedError as exc:
         return jsonify(message=str(exc)), 502
-    if user_id:
-        result = get_service(DigestService).save_digest(user_id, result)
+    except DigestUnavailableError as exc:
+        return jsonify(message=str(exc)), 503
     return jsonify(result)

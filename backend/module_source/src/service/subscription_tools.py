@@ -7,7 +7,7 @@ from agentscope.message import TextBlock
 from agentscope.permission import PermissionBehavior, PermissionDecision
 from agentscope.tool import FunctionTool, ToolChunk
 
-from module_article import feed_article_to_vo
+from module_article import article_to_vo
 
 from .feed_service import FeedError, fetch_feed
 
@@ -56,7 +56,7 @@ class SubscriptionTools:
                 try:
                     _, articles = await fetch_feed(self.sources[id]["url"], 20)
                     return [
-                        {**feed_article_to_vo(article), "source_url": self.sources[id]["url"]}
+                        {**article_to_vo(article), "source_url": self.sources[id]["url"]}
                         for article in articles
                     ]
                 except FeedError as exc:

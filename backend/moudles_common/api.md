@@ -4,20 +4,20 @@
 
 ## 通用约定
 
-- 路径使用 `/api/{模块名}`，模块名为单数、小写英文：`user`、`agent`、`source`、`conversation`、`message`、`digest`、`article`；公共健康检查使用 `health`。路径不带结尾 `/`。
+- 路径使用 `/api/{模块名}`，模块名为单数、小写英文：`user`、`agent`、`source`、`conversation`、`message`、`digest`、`reading`；公共健康检查使用 `health`。路径不带结尾 `/`。
 - GET 查询，POST 创建或执行业务动作，PUT 更新完整的可编辑字段，DELETE 删除。当前没有 PATCH、分页参数和后端搜索接口。
 - 带请求体的业务接口提交 `Content-Type: application/json`，顶层必须是对象；畸形 JSON、非 JSON 请求体及数组等非对象输入统一返回 400。`POST /api/user/logout` 无需请求体。
 - 字段使用 `snake_case`。ID 是服务端生成的不透明字符串，前端不可解析或生成。持久化资源 ID 为 32 字符；文章 ID 仅用于本次清单内关联，不是数据库文章主键。
 - 通过 `text_field` 校验的字符串先去除首尾空白，再检查长度；密码保留原始字符。下面的必填字段不能为 null；可选字段的缺省和 null 行为单独注明。未使用的额外字段不会保存。
 - 成功响应使用下文的对象或集合字段，不额外包裹 `{code, data}`。错误使用 HTTP 状态码和 `{"message": "可读错误说明"}`；健康检查另外含 `status`。删除成功返回 204，无响应体。
 - 系统时间为 UTC ISO 8601 字符串，前端按浏览器当地时区显示；文章发布时间不可用时为 null。
-- 分层目标：Controller 负责协议参数、身份上下文、调用服务和输出 JSON；Service 负责业务、归属校验及事务，convert 按白名单输出 VO。VO 使用普通字典/列表，不直接暴露 ORM 实体。当前编排仍有待下沉的部分，见文末职责边界。
+- 分层目标：Controller 负责协议参数、身份上下文、调用服务和输出 JSON；Service 负责业务、归属校验及事务，convert 按白名单输出 VO。VO 使用普通字典/列表，不直接暴露 ORM 实体。清单用例服务和会话流程负责跨模块编排，具体边界见文末。
 
 ### 登录与 CSRF
 
 使用同源 Session Cookie。前端先调用 `GET /api/user/me` 获取 `csrf_token`，写请求通过 `X-CSRF-Token` 头提交。注册、登录、退出后使用响应中的新 token。
 
-认证模块以及 `agent/source/conversation/message/article` 的写请求均要求 CSRF；`digest` 写请求仅在已登录时要求 CSRF。CSRF 在登录和参数校验前检查，因此缺少或无效 token 的受保护写请求先返回 403；token 有效但未登录的私有接口返回 401。其他用户的资源和不存在的资源都返回 404。
+认证模块以及 `agent/source/conversation/message/reading` 的写请求均要求 CSRF；`digest` 写请求仅在已登录时要求 CSRF。CSRF 在登录和参数校验前检查，因此缺少或无效 token 的受保护写请求先返回 403；token 有效但未登录的私有接口返回 401。其他用户的资源和不存在的资源都返回 404。
 
 | 状态码 | 含义 |
 | --- | --- |
@@ -140,9 +140,10 @@ ConversationFlow 使用 LangGraph StateGraph 执行 `START → prepare → respo
 | --- | --- | --- | --- |
 | urls | string[] | 非 demo 必填；缺省 `[]` | 非 demo 为 1–5 个，demo 为 0–5 个；每项最多 2048 字符且通过 HTTP(S) URL 校验，规范化去重 |
 | limit | integer | 否，默认 10 | 1–20，布尔值无效 |
-| mode | string | 否，默认 `feed` | `feed` 为订阅摘要，`ai` 为 AI 中文摘要 |
+| mode | string | 否，默认 `feed` | `feed` 为订阅摘要，`ai` 为按阅读需求筛选、排序并生成中文摘要 |
 | demo | boolean | 否，默认 false | true 使用内置示例；仍校验显式传入的 urls，采集时不使用它们 |
-| agent_id | string 或 null | 否，省略或 null 使用服务端默认配置 | 指定字符串时要求登录并使用本人的 Agent；非字符串返回 400，不存在或非本人返回 404 |
+| agent_id | string 或 null | 否，省略或 null 使用服务端默认配置 | 字符串长度 1–32；指定时要求登录并使用本人的 Agent；非法类型或长度返回 400，不存在或非本人返回 404 |
+| requirement | string | 否，默认空字符串 | 去除首尾空白后最多 1000 字；非空仅可用于 ai 模式，feed 模式返回 400 |
 
 除 agent_id 外，可选字段显式传 null 均返回 400。
 
@@ -160,6 +161,8 @@ ConversationFlow 使用 LangGraph StateGraph 执行 `START → prepare → respo
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | id | string，可省略 | 登录后保存成功才返回；匿名结果不包含此字段 |
+| title | string | 阅读需求前 80 字；未指定时为资讯阅读清单 |
+| task | object | id、status、requirement、requested_mode、started_at、finished_at；成功响应状态为 succeeded，不代表存在任务查询接口 |
 | generated_at | string | 生成时间，UTC ISO 8601 |
 | mode | `feed` 或 `ai` | 实际摘要方式，AI 失败回退后为 feed |
 | demo | boolean | 是否为示例，前端明确标记“示例，非实时新闻” |
@@ -169,6 +172,10 @@ ConversationFlow 使用 LangGraph StateGraph 执行 `START → prepare → respo
 | warnings | string[] | 部分源失败、AI 回退等警告；无警告时为空数组 |
 
 `ArticleVO` 包含字符串字段 `id/title/url/source/feed_summary/summary`、`source_url: string | null`（本次请求使用的订阅地址，示例为 null；旧清单可能缺少此字段）、`published_at: string | null`、`summary_kind: "feed" | "ai"`。
+
+新清单的文章还包含 `item_id: string`、`reason: string`、`score: number | null`、`position: integer`（从 1 开始）。reason 是 AI 入选理由，feed 模式为空；可选评分范围 0–100。按数组及 position 展示模型返回的顺序，不另按 score 重排。历史旧清单可能缺少这些新增字段。
+
+候选集按来源顺序合并、规范化 URL 去重后最多保留 20 篇，每源最多采集 20 篇。limit 是最终清单上限。AI 仅可选择候选文章的无重复子集，每项摘要和理由非空；允许无匹配文章返回空列表。无阅读需求时综合选择重要资讯。输出校验或模型调用失败时整体回退候选集前 limit 篇订阅摘要，并明确未执行偏好筛选；不保留部分 AI 结果、不改写原文标题或链接。
 
 `SourceResultVO` 成功时为 `{url: string, name: string, status: "ok", count: integer}`；失败时为 `{url: string, status: "error", message: string, count: 0}`。count 是源采集条数，不是最终清单中的条数；demo 的源 url 为 `"demo"`。
 
@@ -187,7 +194,7 @@ curl -X POST http://127.0.0.1:5001/api/digest \
 
 ## 阅读记录 reading
 
-以下接口均需登录，写请求需 CSRF。这里的 ID 指用户阅读记录 ID，与清单内文章 ID、目标 Article ID 不同。
+以下接口均需登录，写请求需 CSRF。这里的 ID 指用户阅读记录 ID，与清单条目 ID、采集 Article ID 不同。
 
 | 方法 / 路径 | 请求体 | 成功响应 |
 | --- | --- | --- |
@@ -218,7 +225,7 @@ curl -X POST http://127.0.0.1:5001/api/digest \
 
 各模块接口及跨模块流程测试位于所属模块 `test/`；公共存储集成与模块边界测试位于 `moudles_common/test/`。
 
-## 模块职责边界与待收敛问题
+## 模块职责边界
 
 | 模块 | 负责的业务 | 边界 |
 | --- | --- | --- |
@@ -227,15 +234,14 @@ curl -X POST http://127.0.0.1:5001/api/digest \
 | source | 订阅管理、RSS/Atom 抓取和解析 | 采集不直接保存业务数据，不负责生成摘要 |
 | conversation | 会话归属、配置快照、历史和 LangGraph 单轮编排 | ConversationFlow 调用消息服务一次事务保存整轮，图不另存会话历史 |
 | message | 消息对构造和原子保存 | 当前还更新会话版本、标题和更新时间，不只是消息表 CRUD |
-| digest | 清单生成、结果保存与读取 | 当前实际使用 DigestRecord；目标 Digest/条目构造尚未接入 |
-| task | 任务输入快照和状态迁移 | 当前无 HTTP 调用入口、无任务持久化，不代表已有后台调度 |
-| article | 采集传输对象、目标文章对象 | FeedArticle 用于采集，目标 Article 构造仍未接入 |
+| digest | 清单生成、结果保存与读取 | DigestGenerationService 组织授权、快照、无事务生成和保存；DigestRecord 承载当前合并存储 |
+| task | 任务输入快照和状态迁移 | 由清单入口创建并驱动状态；成功快照随清单保存，无独立任务路由或后台调度 |
+| article | 不可变采集文章 | parse_feed 调用 build_article；不承载 AI 摘要或用户阅读行为 |
 | reading | 用户打开原文的阅读记录 | ReadingRecord 保存本人阅读快照，不表示采集或已读完 |
-| digest_item | 目标清单条目的生成时快照 | 构造函数已有实现，当前清单保存流程未使用 |
+| digest_item | 入选文章的生成时快照 | 保存标题、链接、摘要、理由、评分与位置；由清单生成过程构造并随清单保存 |
 | moudles_common | 数据库生命周期、请求工具、模型适配与文本推理工具 | 不承担业务归属和跨模块业务决策 |
 
-以下是当前实现的问题和建议收敛方向，不是已完成的重构：
-
-1. **清单 Controller 仍承担业务编排。** `digest_controller.create_digest` 串联 Agent 配置选择、事务释放、生成和保存，后续应下沉到清单用例服务。消息 Controller 已委托 ConversationFlow，只负责参数、身份和 HTTP 映射。
-2. **会话与消息存在双向依赖。** `ConversationService` 查询 Message；`MessageService.save_turn` 更新 Conversation 并保存消息对。当前由 ConversationFlow 统一组织一轮对话，MessageService.save_turn 执行会话版本更新与消息对保存的单次事务；HTTP 保持 `/api/message`。双方实体协作仍存在，使用延迟公共导入避免初始化循环。不能把会话更新与消息保存拆成独立提交，否则会破坏并发校验与原子性。
-3. **目标对象与实际存储流程并存。** `TaskService.create_task`、`build_article`、`build_digest_objects` 没有生产流程调用方；目前运行的是 `generate_digest → DigestService.save_digest → DigestRecord.payload`。后续设计数据库前，应明确是否迁移到任务、文章、清单和条目的关联存储，以及如何保留历史数据；不能为匹配目录先增加空 Controller，或宣称这些模块已接入。
+1. **会话与消息共同完成一个事务。** ConversationFlow 组织一轮对话，MessageService.save_turn 原子保存消息对并更新会话版本、标题和时间。双方实体协作通过模块公共入口和延迟导入完成，不拆成独立提交。消息入口仍为 POST /api/message，请求体明确 conversation_id 和 content。
+2. **Article、DigestItem 与 ReadingRecord 分工。** Article 保存采集事实；DigestItem 保存入选后的摘要、理由及顺序；ReadingRecord 保存用户打开原文的快照，按用户与 URL 去重，不依赖 Article 外键。历史清单与已读文章不是同一记录。
+3. **任务由生成入口触发。** 聊天的订阅工具只读，不创建任务或保存清单；无触发消息关联、定时调度或重试接口。任务依次 pending → running → succeeded/failed，succeeded 表示生成完成。保存失败仍返回 503；失败任务仅在请求中标记，暂不支持查询失败历史。
+4. **数据库设计前的保存边界。** 登录成功结果使用领域 Digest.id 作为 DigestRecord.id，payload 中公开结果与私有 generation（version=1、任务配置快照、清单、全部候选 Article、入选 DigestItem）一次提交。API 仅输出白名单公开字段；快照不包含模型密钥。匿名不保存，默认 Agent 与未保存来源的关联 ID 为 null。旧 payload 无需重写仍可读取。当前七张表保持不变，独立任务、文章与条目表及历史迁移属于下一步数据库设计。

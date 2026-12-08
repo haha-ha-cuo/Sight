@@ -14,3 +14,4 @@ class DigestItem:
     reason: str
     score: float | None
     position: int
+    summary_kind: str = "feed"

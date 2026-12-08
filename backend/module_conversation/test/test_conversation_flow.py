@@ -1,10 +1,11 @@
 import json
+from datetime import UTC, datetime
 from unittest.mock import AsyncMock, patch
 
 from agentscope.message import TextBlock, ToolCallBlock, ToolResultBlock
 from agentscope.model import ChatResponse
 
-from module_article import FeedArticle
+from module_article import Article
 from moudles_common import create_model, get_session
 from moudles_common.test.workspace_fixture import PASSWORD, WorkspaceTestCase, call
 
@@ -30,14 +31,16 @@ class ConversationFlowTests(WorkspaceTestCase):
             self.assertFalse(get_session().in_transaction())
             self.assertEqual(url, source["url"])
             return "真实来源", [
-                FeedArticle(
+                Article(
                     id="a1",
                     title="工具返回的文章",
                     url="https://example.com/news",
                     source="真实来源",
                     published_at=None,
                     feed_summary="摘要",
-                    summary="摘要",
+                    source_id=None,
+                    source_url=None,
+                    collected_at=datetime.now(UTC),
                 )
             ]
 
