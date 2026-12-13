@@ -15,7 +15,7 @@
           <mxGeometry height="647" width="360" x="800" y="160" as="geometry"/>
         </mxCell>
         <mxCell id="source" parent="1" style="swimlane;html=0;horizontal=1;startSize=44;collapsible=0;rounded=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontColor=#000000;fontFamily=Songti SC;fontSize=25;align=center;verticalAlign=middle;" value="订阅源" vertex="1">
-          <mxGeometry height="566" width="360" x="1400" y="160" as="geometry"/>
+          <mxGeometry height="485" width="360" x="1400" y="160" as="geometry"/>
         </mxCell>
         <mxCell id="conversation" parent="1" style="swimlane;html=0;horizontal=1;startSize=44;collapsible=0;rounded=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontColor=#000000;fontFamily=Songti SC;fontSize=25;align=center;verticalAlign=middle;" value="会话" vertex="1">
           <mxGeometry height="647" width="360" x="200" y="1460" as="geometry"/>
@@ -30,7 +30,7 @@
           <mxGeometry height="566" width="360" x="200" y="2260" as="geometry"/>
         </mxCell>
         <mxCell id="digest" parent="1" style="swimlane;html=0;horizontal=1;startSize=44;collapsible=0;rounded=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontColor=#000000;fontFamily=Songti SC;fontSize=25;align=center;verticalAlign=middle;" value="筛选清单" vertex="1">
-          <mxGeometry height="566" width="360" x="800" y="2260" as="geometry"/>
+          <mxGeometry height="728" width="360" x="800" y="2260" as="geometry"/>
         </mxCell>
         <mxCell id="item" parent="1" style="swimlane;html=0;horizontal=1;startSize=44;collapsible=0;rounded=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontColor=#000000;fontFamily=Songti SC;fontSize=25;align=center;verticalAlign=middle;" value="清单条目" vertex="1">
           <mxGeometry height="890" width="360" x="1400" y="2260" as="geometry"/>
@@ -117,12 +117,12 @@
           <mxGeometry height="30" width="100" x="1595" y="930" as="geometry"/>
         </mxCell>
         <mxCell id="text-27" parent="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Songti SC;fontSize=20;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;" value="0..1" vertex="1">
-          <mxGeometry height="25" width="52" x="1540" y="744" as="geometry"/>
+          <mxGeometry height="25" width="52" x="1540" y="663" as="geometry"/>
         </mxCell>
         <mxCell id="text-28" parent="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Songti SC;fontSize=20;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;" value="0..*" vertex="1">
           <mxGeometry height="25" width="52" x="1530" y="1134" as="geometry"/>
         </mxCell>
-        <mxCell id="task-source" edge="1" parent="1" source="task" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.3;endArrow=none;startArrow=none;startFill=1;startSize=13;exitX=1.0;exitY=0.12359550561797752;exitDx=0;exitDy=0;entryX=0.0;entryY=0.42402826855123676;entryDx=0;entryDy=0;" target="source">
+        <mxCell id="task-source" edge="1" parent="1" source="task" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.3;endArrow=none;startArrow=none;startFill=1;startSize=13;exitX=1.0;exitY=0.12359550561797752;exitDx=0;exitDy=0;entryX=0.0;entryY=0.4948453608247423;entryDx=0;entryDy=0;" target="source">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1280" y="1280"/>
@@ -187,7 +187,7 @@
         <mxCell id="text-44" parent="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Songti SC;fontSize=20;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;" value="0..*" vertex="1">
           <mxGeometry height="25" width="52" x="1530" y="2220" as="geometry"/>
         </mxCell>
-        <mxCell id="digest-item" edge="1" parent="1" source="digest" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.3;endArrow=none;startArrow=diamond;startFill=1;startSize=13;exitX=1.0;exitY=0.45936395759717313;exitDx=0;exitDy=0;entryX=0.0;entryY=0.29213483146067415;entryDx=0;entryDy=0;" target="item">
+        <mxCell id="digest-item" edge="1" parent="1" source="digest" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.3;endArrow=none;startArrow=diamond;startFill=1;startSize=13;exitX=1.0;exitY=0.35714285714285715;exitDx=0;exitDy=0;entryX=0.0;entryY=0.29213483146067415;entryDx=0;entryDy=0;" target="item">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="text-45" parent="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;" value="包含 ▶" vertex="1">
@@ -455,61 +455,79 @@
           <mxGeometry as="geometry" x="24" y="530" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-separator" parent="digest" vertex="1" style="shape=rectangle;rounded=0;strokeColor=none;fillColor=#000000;">
-          <mxGeometry as="geometry" x="0" y="224" width="360" height="1.3"/>
+          <mxGeometry as="geometry" x="0" y="278" width="360" height="1.3"/>
         </mxCell>
         <mxCell id="digest-attribute-0" parent="digest" value="-清单编号" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry as="geometry" x="24" y="53" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-0" parent="digest" value="+获取清单编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="233" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="287" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-1" parent="digest" value="+设置清单编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="260" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="314" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-attribute-1" parent="digest" value="-用户编号（匿名可空）" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry as="geometry" x="24" y="80" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-2" parent="digest" value="+获取用户编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="287" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="341" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-3" parent="digest" value="+设置用户编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="314" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="368" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-attribute-2" parent="digest" value="-任务编号" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry as="geometry" x="24" y="107" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-4" parent="digest" value="+获取任务编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="341" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="395" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-5" parent="digest" value="+设置任务编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="368" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="422" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-attribute-3" parent="digest" value="-标题" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry as="geometry" x="24" y="134" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-6" parent="digest" value="+获取标题()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="395" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="449" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-7" parent="digest" value="+设置标题()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="422" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="476" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-attribute-4" parent="digest" value="-整体概览" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry as="geometry" x="24" y="161" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-8" parent="digest" value="+获取整体概览()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="449" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="503" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-9" parent="digest" value="+设置整体概览()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="476" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="530" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-attribute-5" parent="digest" value="-生成时间" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry as="geometry" x="24" y="188" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-10" parent="digest" value="+获取生成时间()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="503" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="557" width="312" height="27"/>
         </mxCell>
         <mxCell id="digest-method-11" parent="digest" value="+设置生成时间()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry as="geometry" x="24" y="530" width="312" height="27"/>
+          <mxGeometry as="geometry" x="24" y="584" width="312" height="27"/>
+        </mxCell>
+        <mxCell id="digest-attribute-6" parent="digest" value="-实际模式" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+          <mxGeometry as="geometry" x="24" y="215" width="312" height="27"/>
+        </mxCell>
+        <mxCell id="digest-method-12" parent="digest" value="+获取实际模式()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+          <mxGeometry as="geometry" x="24" y="611" width="312" height="27"/>
+        </mxCell>
+        <mxCell id="digest-method-13" parent="digest" value="+设置实际模式()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+          <mxGeometry as="geometry" x="24" y="638" width="312" height="27"/>
+        </mxCell>
+        <mxCell id="digest-attribute-7" parent="digest" value="-示例标记" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+          <mxGeometry as="geometry" x="24" y="242" width="312" height="27"/>
+        </mxCell>
+        <mxCell id="digest-method-14" parent="digest" value="+获取示例标记()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+          <mxGeometry as="geometry" x="24" y="665" width="312" height="27"/>
+        </mxCell>
+        <mxCell id="digest-method-15" parent="digest" value="+设置示例标记()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+          <mxGeometry as="geometry" x="24" y="692" width="312" height="27"/>
         </mxCell>
         <mxCell id="reading" parent="1" value="阅读记录" vertex="1" style="swimlane;html=0;horizontal=1;startSize=44;collapsible=0;rounded=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontColor=#000000;fontFamily=Songti SC;fontSize=25;align=center;verticalAlign=middle;">
           <mxGeometry x="200" y="650" width="360" height="647" as="geometry"/>
@@ -553,13 +571,13 @@
         <mxCell id="reading-method-7" parent="reading" value="+设置原文链接()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="449" width="312" height="27" as="geometry"/>
         </mxCell>
-        <mxCell id="reading-attribute-4" parent="reading" value="-地址哈希" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+        <mxCell id="reading-attribute-4" parent="reading" value="-文章编号（可空）" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="161" width="312" height="27" as="geometry"/>
         </mxCell>
-        <mxCell id="reading-method-8" parent="reading" value="+获取地址哈希()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+        <mxCell id="reading-method-8" parent="reading" value="+获取文章编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="476" width="312" height="27" as="geometry"/>
         </mxCell>
-        <mxCell id="reading-method-9" parent="reading" value="+设置地址哈希()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+        <mxCell id="reading-method-9" parent="reading" value="+设置文章编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="503" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="reading-attribute-5" parent="reading" value="-来源快照" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
@@ -592,7 +610,7 @@
         <mxCell id="reading-record-count" parent="1" value="0..*" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Songti SC;fontSize=20;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;">
           <mxGeometry x="318" y="621" width="52" height="25" as="geometry"/>
         </mxCell>
-        <mxCell id="reading-note" parent="1" value="阅读记录按用户与 URL 去重，不依赖 Article 外键；设置属于浏览器偏好，无后端实体。" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;">
+        <mxCell id="reading-note" parent="1" value="阅读记录按用户和原文地址去重，可关联一篇文章；删除清单时保留阅读快照，文章编号置空。" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;">
           <mxGeometry x="200" y="3190" width="1560" height="45" as="geometry"/>
         </mxCell>
         <mxCell id="agent-method-separator" parent="agent" value="" vertex="1" style="shape=rectangle;rounded=0;strokeColor=none;fillColor=#000000;">
@@ -662,61 +680,52 @@
           <mxGeometry x="24" y="611" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-method-separator" parent="source" value="" vertex="1" style="shape=rectangle;rounded=0;strokeColor=none;fillColor=#000000;">
-          <mxGeometry x="0" y="224" width="360" height="1.3" as="geometry"/>
+          <mxGeometry x="0" y="197" width="360" height="1.3" as="geometry"/>
         </mxCell>
         <mxCell id="source-attribute-0" parent="source" value="-信息源编号" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="53" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-method-0" parent="source" value="+获取信息源编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="233" width="312" height="27" as="geometry"/>
+          <mxGeometry x="24" y="206" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-method-1" parent="source" value="+设置信息源编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="260" width="312" height="27" as="geometry"/>
+          <mxGeometry x="24" y="233" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-attribute-1" parent="source" value="-用户编号" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="80" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-method-2" parent="source" value="+获取用户编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="287" width="312" height="27" as="geometry"/>
+          <mxGeometry x="24" y="260" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-method-3" parent="source" value="+设置用户编号()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="314" width="312" height="27" as="geometry"/>
+          <mxGeometry x="24" y="287" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-attribute-2" parent="source" value="-名称" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="107" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-method-4" parent="source" value="+获取名称()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="341" width="312" height="27" as="geometry"/>
+          <mxGeometry x="24" y="314" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-method-5" parent="source" value="+设置名称()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="368" width="312" height="27" as="geometry"/>
+          <mxGeometry x="24" y="341" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-attribute-3" parent="source" value="-订阅地址" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="134" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-method-6" parent="source" value="+获取订阅地址()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="395" width="312" height="27" as="geometry"/>
+          <mxGeometry x="24" y="368" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="source-method-7" parent="source" value="+设置订阅地址()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="422" width="312" height="27" as="geometry"/>
+          <mxGeometry x="24" y="395" width="312" height="27" as="geometry"/>
         </mxCell>
-        <mxCell id="source-attribute-4" parent="source" value="-地址哈希" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+        <mxCell id="source-attribute-4" parent="source" value="-创建时间" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="161" width="312" height="27" as="geometry"/>
         </mxCell>
-        <mxCell id="source-method-8" parent="source" value="+获取地址哈希()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+        <mxCell id="source-method-8" parent="source" value="+获取创建时间()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
+          <mxGeometry x="24" y="422" width="312" height="27" as="geometry"/>
+        </mxCell>
+        <mxCell id="source-method-9" parent="source" value="+设置创建时间()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="449" width="312" height="27" as="geometry"/>
-        </mxCell>
-        <mxCell id="source-method-9" parent="source" value="+设置地址哈希()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="476" width="312" height="27" as="geometry"/>
-        </mxCell>
-        <mxCell id="source-attribute-5" parent="source" value="-创建时间" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="188" width="312" height="27" as="geometry"/>
-        </mxCell>
-        <mxCell id="source-method-10" parent="source" value="+获取创建时间()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="503" width="312" height="27" as="geometry"/>
-        </mxCell>
-        <mxCell id="source-method-11" parent="source" value="+设置创建时间()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
-          <mxGeometry x="24" y="530" width="312" height="27" as="geometry"/>
         </mxCell>
         <mxCell id="article-method-separator" parent="article" value="" vertex="1" style="shape=rectangle;rounded=0;strokeColor=none;fillColor=#000000;">
           <mxGeometry x="0" y="305" width="360" height="1.3" as="geometry"/>
@@ -895,7 +904,7 @@
         <mxCell id="item-method-19" parent="item" value="+设置摘要模式()" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=none;spacing=0;">
           <mxGeometry x="24" y="854" width="312" height="27" as="geometry"/>
         </mxCell>
-        <mxCell id="storage-note" parent="1" value="生成任务、候选文章、清单与条目已接入生成；成功快照合并存储，独立拆表属于数据库设计。" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;">
+        <mxCell id="storage-note" parent="1" value="登录用户生成成功后，任务、任务来源、候选文章、清单和条目分表保存，在同一事务中提交。" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;">
           <mxGeometry x="200" y="3240" width="1560" height="45" as="geometry"/>
         </mxCell>
         <mxCell id="ownership-note" parent="1" value="任务与清单的 user_id 对应用户；匿名为空。Agent 与订阅关联可为空，配置快照独立保留。" vertex="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Songti SC;fontSize=22;fontColor=#000000;strokeColor=none;fillColor=#FFFFFF;spacing=0;">

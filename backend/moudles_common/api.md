@@ -7,7 +7,7 @@
 - 路径使用 `/api/{模块名}`，模块名为单数、小写英文：`user`、`agent`、`source`、`conversation`、`message`、`digest`、`reading`；公共健康检查使用 `health`。路径不带结尾 `/`。
 - GET 查询，POST 创建或执行业务动作，PUT 更新完整的可编辑字段，DELETE 删除。当前没有 PATCH、分页参数和后端搜索接口。
 - 带请求体的业务接口提交 `Content-Type: application/json`，顶层必须是对象；畸形 JSON、非 JSON 请求体及数组等非对象输入统一返回 400。`POST /api/user/logout` 无需请求体。
-- 字段使用 `snake_case`。ID 是服务端生成的不透明字符串，前端不可解析或生成。持久化资源 ID 为 32 字符；文章 ID 仅用于本次清单内关联，不是数据库文章主键。
+- 字段使用 `snake_case`。ID 是服务端生成的不透明字符串，前端不可解析或生成。持久化资源 ID 为 32 字符；同一 URL 在不同任务中有独立文章 ID。
 - 通过 `text_field` 校验的字符串先去除首尾空白，再检查长度；密码保留原始字符。下面的必填字段不能为 null；可选字段的缺省和 null 行为单独注明。未使用的额外字段不会保存。
 - 成功响应使用下文的对象或集合字段，不额外包裹 `{code, data}`。错误使用 HTTP 状态码和 `{"message": "可读错误说明"}`；健康检查另外含 `status`。删除成功返回 204，无响应体。
 - 系统时间为 UTC ISO 8601 字符串，前端按浏览器当地时区显示；文章发布时间不可用时为 null。
@@ -199,14 +199,14 @@ curl -X POST http://127.0.0.1:5001/api/digest \
 | 方法 / 路径 | 请求体 | 成功响应 |
 | --- | --- | --- |
 | `GET /api/reading` | 无 | 200 `{readings: ReadingVO[]}`，按最近阅读时间倒序 |
-| `POST /api/reading` | `{title, url, source}` | 200 `{reading: ReadingVO}`，新增或更新同一 URL 的记录 |
+| `POST /api/reading` | `{title, url, source, article_id?}` | 200 `{reading: ReadingVO}`，新增或更新同一 URL 的记录 |
 | `DELETE /api/reading/{record_id}` | 无 | 204，仅删除本人的阅读记录 |
 
-三个字段均为必填字符串，title 长度 1–500、url 长度 1–2048、source 长度 1–200。URL 使用与订阅相同的 HTTP(S) 规范化规则。同一用户同一规范化 URL 只保留一条记录，再次打开更新服务端 read_at；不同用户相互隔离。响应包含 `id/title/url/source/read_at`，均为字符串，read_at 为 UTC ISO 8601。
+必填字符串 title 长度 1–500、url 长度 1–2048、source 长度 1–200。URL 使用与订阅相同的 HTTP(S) 规范化规则。打开已保存清单的文章时传 `article_id`，文章须属于本人且地址相符，否则返回 404；独立链接可省略。同一用户同一规范化 URL 只保留一条记录，再次打开更新服务端 read_at；不同用户相互隔离。响应包含 `id/title/url/source/read_at`，均为字符串，read_at 为 UTC ISO 8601。
 
 前端通过原文链接打开新标签页时记录阅读行为（不代表已读完），等待服务端成功后更新已读列表；示例来源站点不记录。保存失败仍允许打开原文，同时提示记录未保存。时间线、侧边栏阅读数与主页活动使用该记录，不能用生成清单的文章数代替。
 
-阅读记录归属 module_reading，沿用 article_read_records 表及已有数据；此次接口迁移不需要改表。旧 /api/article 路径已移除，不提供兼容别名。不改变已有清单存储。已有数据库运行 `uv run flask --app main init-db` 创建缺失表，或执行 `backend/sql/migration/20261208_article_read_records.sql`；初始化不会清空已有数据。历史清单不自动转换成阅读记录。
+阅读记录归属 module_reading，保存于 ReadingRecord。删除清单时文章关联置空，保留原文快照和最近打开时间。历史清单不自动转换成阅读记录。
 
 ## 公共健康检查 health
 
@@ -221,7 +221,7 @@ curl -X POST http://127.0.0.1:5001/api/digest \
 
 资讯页默认标签依次为 Agent、全部和本人已保存的订阅。Agent 展示当前会话的文章引用（含助手 Markdown 链接），未建立会话时展示当前非示例生成清单；全部合并当前清单与会话引用。订阅筛选匹配 source_url 与保存的订阅 URL，不使用来源名称推测。旧清单缺少 source_url 时仍可在全部查看。
 
-当前历史主时间线按设计混排会话与已读文章，阅读清单保留独立标签；混排和搜索在前端完成，不额外提供 history 模块。reading 接口管理用户阅读记录；article 模块只负责采集文章对象，目前没有 HTTP 接口。任务和清单条目模块仍无独立 HTTP 接口，清单仍以 DigestRecord.payload 保存完整结果。
+当前历史主时间线按设计混排会话与已读文章，阅读清单保留独立标签；混排和搜索在前端完成。reading 接口管理用户阅读记录；文章、任务和清单条目模块无独立 HTTP 接口。
 
 各模块接口及跨模块流程测试位于所属模块 `test/`；公共存储集成与模块边界测试位于 `moudles_common/test/`。
 
@@ -234,7 +234,7 @@ curl -X POST http://127.0.0.1:5001/api/digest \
 | source | 订阅管理、RSS/Atom 抓取和解析 | 采集不直接保存业务数据，不负责生成摘要 |
 | conversation | 会话归属、配置快照、历史和 LangGraph 单轮编排 | ConversationFlow 调用消息服务一次事务保存整轮，图不另存会话历史 |
 | message | 消息对构造和原子保存 | 当前还更新会话版本、标题和更新时间，不只是消息表 CRUD |
-| digest | 清单生成、结果保存与读取 | DigestGenerationService 组织授权、快照、无事务生成和保存；DigestRecord 承载当前合并存储 |
+| digest | 清单生成、结果保存与读取 | DigestGenerationService 组织授权、快照、无事务生成和保存；DigestService 执行清单读写 |
 | task | 任务输入快照和状态迁移 | 由清单入口创建并驱动状态；成功快照随清单保存，无独立任务路由或后台调度 |
 | article | 不可变采集文章 | parse_feed 调用 build_article；不承载 AI 摘要或用户阅读行为 |
 | reading | 用户打开原文的阅读记录 | ReadingRecord 保存本人阅读快照，不表示采集或已读完 |
@@ -242,6 +242,6 @@ curl -X POST http://127.0.0.1:5001/api/digest \
 | moudles_common | 数据库生命周期、请求工具、模型适配与文本推理工具 | 不承担业务归属和跨模块业务决策 |
 
 1. **会话与消息共同完成一个事务。** ConversationFlow 组织一轮对话，MessageService.save_turn 原子保存消息对并更新会话版本、标题和时间。双方实体协作通过模块公共入口和延迟导入完成，不拆成独立提交。消息入口仍为 POST /api/message，请求体明确 conversation_id 和 content。
-2. **Article、DigestItem 与 ReadingRecord 分工。** Article 保存采集事实；DigestItem 保存入选后的摘要、理由及顺序；ReadingRecord 保存用户打开原文的快照，按用户与 URL 去重，不依赖 Article 外键。历史清单与已读文章不是同一记录。
+2. **Article、DigestItem 与 ReadingRecord 分工。** Article 保存采集事实；DigestItem 保存入选后的摘要、理由及顺序；ReadingRecord 保存用户打开原文的快照，按用户与 URL 去重，可关联采集文章。
 3. **任务由生成入口触发。** 聊天的订阅工具只读，不创建任务或保存清单；无触发消息关联、定时调度或重试接口。任务依次 pending → running → succeeded/failed，succeeded 表示生成完成。保存失败仍返回 503；失败任务仅在请求中标记，暂不支持查询失败历史。
-4. **数据库设计前的保存边界。** 登录成功结果使用领域 Digest.id 作为 DigestRecord.id，payload 中公开结果与私有 generation（version=1、任务配置快照、清单、全部候选 Article、入选 DigestItem）一次提交。API 仅输出白名单公开字段；快照不包含模型密钥。匿名不保存，默认 Agent 与未保存来源的关联 ID 为 null。旧 payload 无需重写仍可读取。当前七张表保持不变，独立任务、文章与条目表及历史迁移属于下一步数据库设计。
+4. **清单事务。** 登录成功时将 GenerationTask、TaskSource、全部候选 Article、Digest 和入选 DigestItem 一次提交。API 仅输出白名单公开字段；快照不包含模型密钥。匿名不保存，默认 Agent 与未保存来源的关联 ID 为 null。旧库迁移见[存储说明](info.md)。
