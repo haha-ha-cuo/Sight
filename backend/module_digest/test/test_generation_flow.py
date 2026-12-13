@@ -8,8 +8,12 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from module_digest import DigestRecord
+from module_article import ArticleRecord
+from module_digest import Digest
+from module_digest_item import DigestItem
+from module_reading import ReadingRecord
 from module_source import parse_feed
+from module_task import TaskRecord, TaskSource
 from moudles_common import get_session
 from moudles_common.test.workspace_fixture import PASSWORD, WorkspaceTestCase, call
 
@@ -89,14 +93,22 @@ class GenerationFlowTests(WorkspaceTestCase):
         self.assertIn("开源工具", agent.reply.call_args.args[0].content[0].text)
         self.assertNotIn("generation", result)
         with Session(self.app.extensions["sight_engine"]) as db:
-            stored = db.get(DigestRecord, result["id"]).payload["generation"]
-            self.assertEqual(stored["digest"]["id"], result["id"])
-            self.assertEqual(len(stored["articles"]), len(self.articles))
-            self.assertEqual(len(stored["items"]), 2)
-            self.assertTrue(all(a["source_id"] == self.source["id"] for a in stored["articles"]))
-            self.assertEqual(stored["task"]["agent_snapshot"]["id"], self.agent["id"])
-            self.assertNotIn("DEEPSEEK_API_KEY", str(stored))
-            self.assertNotIn(self.app.config["DEEPSEEK_API_KEY"], str(stored))
+            digest = db.get(Digest, result["id"])
+            task = db.get(TaskRecord, digest.task_id)
+            self.assertEqual(task.id, result["task"]["id"])
+            self.assertEqual(task.agent_id, self.agent["id"])
+            self.assertEqual(task.system_prompt, self.agent["system_prompt"])
+            self.assertEqual(db.scalar(select(TaskSource)).source_id, self.source["id"])
+            articles = db.scalars(
+                select(ArticleRecord).where(ArticleRecord.task_id == task.id)
+            ).all()
+            self.assertEqual(len(articles), len(self.articles))
+            self.assertEqual(db.scalar(select(func.count()).select_from(DigestItem)), 2)
+            self.assertTrue(all(a.source_id == self.source["id"] for a in articles))
+            self.assertNotIn("DEEPSEEK_API_KEY", str(vars(task)))
+            self.assertNotIn(self.app.config["DEEPSEEK_API_KEY"], str(vars(task)))
+        call(self.client, "DELETE", f"/api/source/{self.source['id']}")
+        call(self.client, "DELETE", f"/api/agent/{self.agent['id']}")
         self.assertEqual(self.client.get(f"/api/digest/{result['id']}").json, result)
 
     def test_empty_selection_is_success_and_invalid_selection_falls_back_as_a_whole(self):
@@ -119,11 +131,16 @@ class GenerationFlowTests(WorkspaceTestCase):
             data["articles"][0][field] = value
             invalid.append(data)
         for data in [self.selected([]), *invalid]:
+            # 每次采集均有独立文章编号，保留候选引用一致性。
+            parsed = parse_feed(DEMO, self.source["url"], 20)
+            ids = {old.id: new.id for old, new in zip(self.articles, parsed[1], strict=True)}
+            for item in data["articles"]:
+                item["article_id"] = ids.get(item["article_id"], item["article_id"])
             agent = AsyncMock()
             agent.reply.return_value.structured_output = data
             with (
                 self.subTest(data=data),
-                patch(f"{GENERATION}.fetch_feed", new=AsyncMock(return_value=self.parsed)),
+                patch(f"{GENERATION}.fetch_feed", new=AsyncMock(return_value=parsed)),
                 patch(f"{GENERATION}.create_rss_agent", return_value=agent),
             ):
                 response = self.request()
@@ -136,7 +153,7 @@ class GenerationFlowTests(WorkspaceTestCase):
                     self.assertTrue(response.json["warnings"])
                     self.assertEqual(
                         [a["id"] for a in response.json["articles"]],
-                        [a.id for a in self.articles[:2]],
+                        [a.id for a in parsed[1][:2]],
                     )
                     self.assertTrue(all(a["reason"] == "" for a in response.json["articles"]))
 
@@ -151,16 +168,16 @@ class GenerationFlowTests(WorkspaceTestCase):
             response = self.request(urls=["https://foreign.com/feed"], mode="feed", requirement="")
         self.assertEqual(response.status_code, 200)
         with Session(self.app.extensions["sight_engine"]) as db:
-            stored = db.get(DigestRecord, response.json["id"]).payload["generation"]
-            self.assertIsNone(stored["task"]["sources_snapshot"][0]["id"])
-            self.assertTrue(all(a["source_id"] is None for a in stored["articles"]))
+            self.assertIsNone(db.scalar(select(TaskSource)).source_id)
+            self.assertTrue(all(a.source_id is None for a in db.scalars(select(ArticleRecord))))
         self.assertEqual(other.get(f"/api/digest/{response.json['id']}").status_code, 404)
 
     def test_save_failure_does_not_return_success_or_leave_partial_record(self):
         commit = Session.commit
 
         def fail_save(db):
-            if any(isinstance(row, DigestRecord) for row in db.new):
+            if any(isinstance(row, DigestItem) for row in db.new):
+                db.flush()
                 raise SQLAlchemyError("private storage details")
             return commit(db)
 
@@ -169,16 +186,30 @@ class GenerationFlowTests(WorkspaceTestCase):
         self.assertEqual(response.status_code, 503)
         self.assertNotIn("private storage details", str(response.json))
         with Session(self.app.extensions["sight_engine"]) as db:
-            self.assertEqual(db.scalar(select(func.count()).select_from(DigestRecord)), 0)
+            for model in (TaskRecord, TaskSource, ArticleRecord, Digest, DigestItem):
+                self.assertEqual(db.scalar(select(func.count()).select_from(model)), 0)
 
-    def test_legacy_payload_remains_readable_and_new_inputs_are_validated(self):
-        old = {"overview": "旧清单", "articles": [], "warnings": [], "mode": "feed", "demo": False}
+    def test_reading_links_only_own_article_and_survives_digest_deletion(self):
+        with patch(f"{GENERATION}.fetch_feed", return_value=self.parsed):
+            result = self.request(mode="feed", requirement="").json
+        article = result["articles"][0]
+        body = {**article, "article_id": article["id"]}
+        other = self.app.test_client()
+        call(other, "POST", "/api/user/register", {"username": "other", "password": PASSWORD})
+        self.assertEqual(call(other, "POST", "/api/reading", body).status_code, 404)
+        reading = call(self.client, "POST", "/api/reading", body).json["reading"]
         with Session(self.app.extensions["sight_engine"]) as db:
-            row = DigestRecord(user_id=self.user_id, overview=old["overview"], payload=old)
-            db.add(row)
-            db.commit()
-            record_id = row.id
-        self.assertEqual(self.client.get(f"/api/digest/{record_id}").json, {**old, "id": record_id})
+            self.assertEqual(db.get(ReadingRecord, reading["id"]).article_id, article["id"])
+        self.assertEqual(
+            call(self.client, "DELETE", f"/api/digest/{result['id']}").status_code, 204
+        )
+        with Session(self.app.extensions["sight_engine"]) as db:
+            self.assertIsNone(db.get(ReadingRecord, reading["id"]).article_id)
+            for model in (TaskRecord, TaskSource, ArticleRecord, Digest, DigestItem):
+                self.assertIsNone(db.scalar(select(model)))
+        self.assertEqual(self.client.get("/api/reading").json["readings"], [reading])
+
+    def test_new_inputs_are_validated(self):
         for fields in [
             {"requirement": None},
             {"requirement": "x" * 1001},

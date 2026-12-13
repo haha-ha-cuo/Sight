@@ -1,7 +1,7 @@
 """模块公共接口；跨模块调用仅从此处导入。"""
 
 from .src.convert.digest_convert import digest_to_vo
-from .src.model import Digest, DigestRecord
+from .src.model import Digest
 from .src.service.digest_builder import build_digest_objects
 from .src.service.digest_service import DigestService
 from .src.service.generation_service import generate_digest
@@ -15,7 +15,6 @@ def register_controllers(app):
 
 
 __all__ = [
-    "DigestRecord",
     "digest_to_vo",
     "DigestService",
     "generate_digest",

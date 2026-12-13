@@ -20,12 +20,15 @@ def record_read():
     data = json_body()
     title = text_field(data, "title", 500)
     source = text_field(data, "source", 200)
+    article_id = text_field(data, "article_id", 32) if "article_id" in data else None
     try:
         url = normalize_url(text_field(data, "url", 2048))
     except FeedError as exc:
         abort(400, description=str(exc))
     return jsonify(
-        reading=get_service(ReadingService).record_read(g.user["id"], title, url, source)
+        reading=get_service(ReadingService).record_read(
+            g.user["id"], title, url, source, article_id
+        )
     )
 
 

@@ -1,9 +1,9 @@
-import hashlib
-
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from moudles_common import BaseService, utcnow
+from module_article import ArticleRecord
+from module_task import TaskRecord
+from moudles_common import BaseService, ServiceError, utcnow
 
 from ..convert.reading_convert import reading_to_vo
 from ..model import ReadingRecord
@@ -18,16 +18,27 @@ class ReadingService(BaseService):
         )
         return [reading_to_vo(row) for row in rows]
 
-    def record_read(self, user_id: str, title: str, url: str, source: str) -> dict:
-        url_hash = hashlib.sha256(url.encode()).hexdigest()
+    def record_read(
+        self, user_id: str, title: str, url: str, source: str, article_id: str | None = None
+    ) -> dict:
+        if article_id:
+            article = self.db.scalar(
+                select(ArticleRecord)
+                .join(TaskRecord)
+                .where(ArticleRecord.id == article_id, TaskRecord.user_id == user_id)
+            )
+            if article is None or article.url != url:
+                raise ServiceError("not_found", "文章不存在")
         query = select(ReadingRecord).where(
-            ReadingRecord.user_id == user_id, ReadingRecord.url_hash == url_hash
+            ReadingRecord.user_id == user_id, ReadingRecord.url == url
         )
         row = self.db.scalar(query)
         if row is None:
-            row = ReadingRecord(user_id=user_id, url_hash=url_hash)
+            row = ReadingRecord(user_id=user_id, url=url)
             self.db.add(row)
-        row.title, row.url, row.source, row.read_at = title, url, source, utcnow()
+        row.title, row.source, row.read_at = title, source, utcnow()
+        if article_id:
+            row.article_id = article_id
         try:
             self.db.commit()
         except IntegrityError:
@@ -36,7 +47,9 @@ class ReadingService(BaseService):
             row = self.db.scalar(query)
             if row is None:
                 raise
-            row.title, row.url, row.source, row.read_at = title, url, source, utcnow()
+            row.title, row.source, row.read_at = title, source, utcnow()
+            if article_id:
+                row.article_id = article_id
             self.db.commit()
         return reading_to_vo(row)
 

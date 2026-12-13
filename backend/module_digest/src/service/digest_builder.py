@@ -17,7 +17,16 @@ def build_digest_objects(task, articles, result: dict, title: str, now):
     ids = [entry["id"] for entry in selected]
     if len(ids) != len(set(ids)) or not set(ids) <= set(by_id):
         raise ValueError("清单文章标识无效")
-    digest = Digest(new_id(), task.user_id, task.id, title, result["overview"], now)
+    digest = Digest(
+        new_id(),
+        task.user_id,
+        task.id,
+        title,
+        result["overview"],
+        result.get("mode", "feed"),
+        result.get("demo", False),
+        now,
+    )
     items = [
         build_digest_item(digest, by_id[entry["id"]], entry, position)
         for position, entry in enumerate(selected, start=1)

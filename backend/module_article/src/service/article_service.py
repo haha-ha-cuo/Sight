@@ -1,7 +1,8 @@
 """T05：将已解析字段构造成文章，不访问网络或数据库。"""
 
-import hashlib
 from datetime import datetime
+
+from moudles_common import new_id
 
 from ..model import Article
 
@@ -23,7 +24,7 @@ def build_article(source_id: str | None, fields: dict, collected_at: datetime) -
     if published is not None and not isinstance(published, datetime):
         raise ValueError("发布时间无效")
     return Article(
-        id=hashlib.sha256(url.encode()).hexdigest()[:16],
+        id=new_id(),
         source_id=source_id,
         title=title.strip(),
         url=url,

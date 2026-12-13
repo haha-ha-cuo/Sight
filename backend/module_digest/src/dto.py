@@ -31,5 +31,3 @@ class DigestGeneration:
     items: list[DigestItem]
     sources: list[dict]
     warnings: list[str]
-    mode: str
-    demo: bool
