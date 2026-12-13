@@ -2,10 +2,10 @@
 
 from moudles_common import iso
 
-from ..model import Article
+from ..model import Article, ArticleRecord
 
 
-def article_to_vo(article: Article) -> dict:
+def article_to_vo(article: Article | ArticleRecord) -> dict:
     return {
         "id": article.id,
         "title": article.title,

@@ -27,8 +27,8 @@ def build_digest_item(digest, article, entry: dict, position: int) -> DigestItem
         article.title,
         article.url,
         summary,
+        entry.get("summary_kind", "feed"),
         reason,
         score,
         position,
-        entry.get("summary_kind", "feed"),
     )

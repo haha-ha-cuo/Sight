@@ -149,6 +149,10 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
         with (
             patch.object(agent.model, "_call_api", side_effect=fake_api),
             patch(
+                "module_digest.src.service.generation_service.parse_feed",
+                return_value=("示例", articles),
+            ),
+            patch(
                 "module_digest.src.service.generation_service.create_rss_agent", return_value=agent
             ),
         ):

@@ -116,8 +116,8 @@ async def _generate(task: GenerationTask, config: dict) -> DigestGeneration:
     digest, items = build_digest_objects(
         task,
         articles,
-        {"articles": selected, "overview": overview},
+        {"articles": selected, "overview": overview, "mode": actual_mode, "demo": demo},
         task.requirement[:80] or "资讯阅读清单",
         now,
     )
-    return DigestGeneration(task, digest, articles, items, sources, warnings, actual_mode, demo)
+    return DigestGeneration(task, digest, articles, items, sources, warnings)

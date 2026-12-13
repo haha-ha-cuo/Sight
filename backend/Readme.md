@@ -9,17 +9,19 @@
 - `module_source`：订阅保存、RSS/Atom 采集解析、地址校验与只读工具。
 - `module_digest`：并发汇总、去重、按阅读需求筛选排序与摘要、失败回退和清单保存。
 - `module_user`、`module_agent`、`module_conversation`、`module_message`：用户认证、配置管理、会话快照、消息对与并发事务。
-- `module_article`、`module_task`、`module_digest_item`：已接入清单生成流程，负责不可变文章、任务快照与状态迁移、条目摘要和排序。登录成功结果合并保存在 DigestRecord.payload，独立拆表留待数据库设计。
-- `module_reading`：用户打开原文的记录，与历史清单分开。
+- `module_article`、`module_task`、`module_digest_item`：负责不可变文章、任务快照与状态迁移、条目摘要和排序。登录用户生成成功后，任务、逐源结果、候选文章、清单和入选条目在同一事务中写入五张表。
+- `module_reading`：按用户和规范化地址记录最近打开的原文。可关联已保存清单的文章；删除清单后保留阅读快照。
 - `moudles_common`：请求参数工具、数据库生命周期、AgentScope 2.x 模型工厂、文本推理与健康检查。
 
 ### 本地启动
+
+开发使用 MySQL 8.0.29+，默认库名 `Sight`。以下初始化步骤适用于新库；旧版七表库请先按[迁移说明](moudles_common/info.md)备份并迁移。
 
 ```bash
 cd backend
 uv sync --locked
 cp -n .env.example .env  # 首次配置，不覆盖已有文件
-# 配好 MySQL 后创建数据库与表
+# 配好 MySQL 后创建 11 张表、索引、触发器与存储过程
 uv run python ../scripts/init_db.py
 uv run flask --app main run --debug --host 127.0.0.1 --port 5001
 ```

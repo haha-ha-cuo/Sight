@@ -26,6 +26,7 @@ Sight/
 │   ├── module_digest/        # 筛选清单与摘要编排
 │   ├── module_digest_item/   # 入选文章、摘要与排序快照
 │   ├── moudles_common/       # 公共请求、存储与模型支持
+│   ├── sql/                  # MySQL 建表、触发器、存储过程和旧库迁移脚本
 │   ├── Makefile              # format / lint / test / check
 │   ├── .env.example          # 本地环境变量示例
 │   ├── .python-version       # 默认 Python 3.12
@@ -42,7 +43,7 @@ Sight/
 
 - Node.js 22.12+（或 20.19+）及 npm。
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)。项目默认使用 Python 3.12；本机没有对应解释器时，uv 可自动下载。
-- MySQL：账号及个人数据功能需要数据库；匿名 RSS 阅读仍可独立使用。
+- MySQL 8.0.29+：账号及个人数据功能需要数据库；匿名 RSS 阅读仍可独立使用。
 
 ## 启动后端
 
@@ -52,7 +53,7 @@ Sight/
 cd backend
 uv sync --locked
 cp -n .env.example .env
-# 配置 MySQL 后创建数据库和表
+# 新库：配置 MySQL 后初始化；旧版七表库先按下方说明迁移
 uv run python ../scripts/init_db.py
 ```
 
@@ -112,25 +113,17 @@ AI 模式可填写阅读需求，按需求筛选、排序并说明入选理由�
 
 ## MySQL 配置与初始化
 
-先设置 `backend/.env` 中的 MySQL 配置。当前本地使用 root、空密码。推荐在项目根目录通过脚本建库建表：
+**新库**：在 `backend/.env` 设置连接参数和 `MYSQL_DATABASE=Sight`。在项目根目录运行：
 
 ```bash
 uv run --project backend python scripts/init_db.py
 ```
 
-脚本可重复执行，创建缺少的数据库和 7 张业务表，保留已有数据。详见 [脚本说明](scripts/README.md) 与 [对象模型说明](backend/moudles_common/info.md)。如需手动建库，可使用：
+脚本可重复执行，创建缺少的数据库、11 张业务表、索引、3 个触发器和 1 个存储过程。初始化账号需要相应的建库、建表、触发器和例程权限。详见[脚本说明](scripts/README.md)和[数据库设计](docs/数据库设计.md)。
 
-```bash
-mysql -u root -p
-```
+**旧版七表库**：先暂停写入并备份，再按[迁移说明](backend/moudles_common/info.md)将旧数据导入新的 `Sight` 库。初始化命令不会自动迁移旧表。注意：在不区分大小写的 MySQL 上，`sight` 和 `Sight` 指向同一库。
 
-```sql
-CREATE DATABASE IF NOT EXISTS sight
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-```
-
-将 `backend/.env` 中的 `MYSQL_DATABASE` 设置为 `sight`，其他配置与实际 MySQL 服务保持一致。密码包含 `#` 等特殊字符时，请用引号包裹环境变量值。配置修改后重启后端。
+密码包含 `#` 等特殊字符时，请用引号包裹环境变量值。配置修改后重启后端。
 
 ```bash
 # 应用健康检查：无需 MySQL
@@ -140,7 +133,7 @@ curl http://127.0.0.1:5001/api/health
 curl http://127.0.0.1:5001/api/health/db
 ```
 
-连接成功返回 HTTP 200 和 `status: "ok"`；数据库不可用或配置错误时，数据库检查返回 HTTP 503。业务表包括 users、agent_profiles、conversations、messages、rss_sources、digest_records 和 article_read_records。
+连接成功返回 HTTP 200 和 `status: "ok"`；数据库不可用或配置错误时，数据库检查返回 HTTP 503。此检查只验证连接，表结构及模块映射见[存储说明](backend/moudles_common/info.md)。
 
 ## 常用命令
 

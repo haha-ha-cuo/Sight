@@ -7,7 +7,7 @@ from pathlib import Path
 import click
 import pymysql
 from flask import current_app, g, jsonify
-from sqlalchemy import URL, create_engine, event
+from sqlalchemy import URL, create_engine, event, inspect
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
@@ -44,7 +44,30 @@ def init_schema(app) -> None:
             cursor.execute(
                 f"CREATE DATABASE IF NOT EXISTS `{name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
             )
-    Base.metadata.create_all(app.extensions["sight_engine"])
+    engine = app.extensions["sight_engine"]
+    if inspect(engine).has_table("users"):
+        raise ValueError(
+            "检测到旧版数据库，请按 sql/migration/20261212_digest_schema.sql 迁移到新库"
+        )
+    if engine.dialect.name == "sqlite":
+        Base.metadata.create_all(engine)
+        return
+    # MySQL 在建表时一并创建函数索引，避免后续 ALTER 改变表名大小写。
+    directory = Path(__file__).parents[3] / "sql/create"
+    with engine.begin() as connection:
+        for name in ("01_schema.sql", "02_integrity.sql"):
+            delimiter = ";"
+            lines = []
+            for line in (directory / name).read_text(encoding="utf-8").splitlines():
+                if not line or line.startswith("--"):
+                    continue
+                if line.startswith("DELIMITER "):
+                    delimiter = line.split()[1]
+                    continue
+                lines.append(line)
+                if line.endswith(delimiter):
+                    connection.exec_driver_sql("\n".join(lines).removesuffix(delimiter))
+                    lines.clear()
 
 
 def init_store(app) -> None:
@@ -102,6 +125,8 @@ def init_store(app) -> None:
         """创建数据库与原型业务表；不会清空已有数据。"""
         try:
             init_schema(app)
-        except (SQLAlchemyError, pymysql.MySQLError, ValueError):
+        except ValueError as exc:
+            raise click.ClickException(str(exc)) from None
+        except (SQLAlchemyError, pymysql.MySQLError):
             raise click.ClickException("初始化失败，请检查 MySQL 配置和建库权限") from None
         click.echo("Sight 数据库与业务表已就绪。")

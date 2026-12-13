@@ -147,6 +147,7 @@ async function recordArticleRead(article) {
   if (!userId || article.demo) return
   try {
     const { reading: saved } = await readingApi.record({
+      article_id: digest.value.id && article.item_id ? article.id : undefined,
       title: article.title,
       url: article.url,
       source: article.source || new URL(article.url).hostname,

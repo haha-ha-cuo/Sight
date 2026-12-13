@@ -13,6 +13,9 @@ def main() -> int:
     app = create_app()
     try:
         init_schema(app)
+    except ValueError as exc:
+        print(f"初始化失败：{exc}", file=sys.stderr)
+        return 1
     except Exception:
         print("初始化失败：请检查 backend/.env 中的 MySQL 连接配置与建库权限。", file=sys.stderr)
         return 1

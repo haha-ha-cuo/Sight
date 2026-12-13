@@ -28,7 +28,7 @@
 | 业务包目录 | `module_` 加业务对象名 | `module_user/`、`module_digest_item/` |
 | 函数／方法 | `snake_case`，通常采用“动词 + 对象” | `fetch_feed()`、`create_user()` |
 | 变量／参数／属性 | `snake_case`，使用具体名词表达含义 | `user_id`、`feed_url` |
-| 类 | `CapWords`，每个单词首字母大写 | `AgentProfile`、`DigestRecord` |
+| 类 | `CapWords`，每个单词首字母大写 | `AgentProfile`、`DigestItem` |
 | 常量 | 全大写，下划线分隔 | `MAX_FEED_BYTES` |
 | 异常类 | 使用类命名格式，通常以 `Error` 结尾 | `FeedError` |
 | 内部函数／属性 | 单下划线前缀，表示非公共接口 | `_require_public_host()` |
@@ -100,7 +100,7 @@ module_user/
 - 实现以 `../docs/详细设计.docx` 的职责、输入输出、归属关系、失败结果和事务边界为依据。算法可以实现为类方法或过程函数，不要求一个类只能有一个算法，也不机械照搬伪代码。
 - 输入应注明来源、类型和前置条件；输出应说明返回数据、状态变化、持久化影响和异常。涉及业务行为的变更同步维护实现、测试和详细设计。
 - T01、T02 由 `module_task` 承担，构造任务快照并控制 pending → running → succeeded/failed；凭证快照只保留配置白名单。T05 由 `module_article` 构造文章，T03 由 `module_digest` 组装清单，T04 由 `module_digest_item` 构造条目。
-- 上述对象已接入 POST /api/digest：清单用例服务校验归属并固化输入，生成过程创建 Article、Digest 和 DigestItem，驱动任务状态。登录成功结果以带版本的领域快照和公开结果合并保存到 DigestRecord.payload；匿名不保存。尚无独立任务、文章或条目表，失败任务仅在请求内标记，无后台队列或任务查询接口。订阅无启停字段，以本次选择为准；未保存来源和默认 Agent 的关联 ID 允许为空。
+- `POST /api/digest` 校验归属并固化输入，生成过程驱动任务状态。登录用户生成成功后，一次事务写入 `GenerationTask`、`TaskSource`、全部候选 `Article`、`Digest` 和入选 `DigestItem`。匿名不保存；失败任务仅在请求内标记，无后台队列或任务查询接口。订阅以本次选择为准，未保存来源和默认 Agent 的关联 ID 允许为空。
 - 保持 Flask Blueprint、AgentScope 和 SQLAlchemy 的现有分工；无消费者时不引入抽象框架或额外 VO 类层级。
 
 ## RSS 与 Agent 约定
@@ -120,12 +120,13 @@ module_user/
 - 接口统一使用 `/api` 前缀和 JSON；错误响应保留可读的 `message`，不向前端暴露密钥、密码哈希、数据库连接串或供应商原始错误。
 - 私有资源查询必须同时校验登录用户与资源归属；其他用户的记录返回 404。复用 `login_required`、业务服务的归属校验和现有 CSRF 校验，不只依赖前端隐藏按钮。
 - 匿名 RSS 阅读不保存结果；登录后生成清单自动保存，保存失败不能标记为已保存。
+- 每次采集独立生成文章编号，任务内按规范化链接去重。阅读记录按用户和规范化 URL 唯一，关联文章前校验本人任务与原文地址。删除清单时级联删除对应任务的来源、文章及条目，保留阅读快照，文章外键置空。
 - 会话创建时保存 Agent 配置快照，后续编辑或删除 Agent 不改变已有会话的配置。
 - 对话恢复仅使用有界普通文本历史，不反序列化或重放可执行工具状态。
 - 模型调用期间不占用数据库事务；回复成功后一次事务保存本轮用户消息和助手消息，失败不保存半轮对话，并发版本冲突返回 409。
 - 所有数据库 SQL 脚本统一放在 `backend/sql/`，不散落在根目录 `scripts/` 或其他业务目录。建库、建表和索引脚本放 `sql/create/`，结构及数据迁移放 `sql/migration/`，初始数据和演示数据放 `sql/seeds/`。
 - SQL 文件名应表达用途；有执行顺序的脚本使用可排序的序号或时间戳前缀。迁移需说明适用版本、执行顺序和数据影响；种子数据不包含真实账号凭证或用户隐私。
-- 开发使用 MySQL，自动化测试使用隔离 SQLite。七张现有业务表分别由用户、智能体配置、会话、消息、订阅源、清单和阅读记录模块的 `src/model.py` 定义，共享 `moudles_common` 的 Base；当前初始化通过 SQLAlchemy 创建缺失的表，不会自动执行 `sql/` 下的脚本或迁移已有表结构。修改既有结构时同步模型与相关 SQL，在 `sql/migration/` 提供迁移脚本，保留用户数据。
+- 开发使用 MySQL 8.0.29+，默认库名 `Sight`。`init_schema` 依次执行 `sql/create/01_schema.sql` 和 `02_integrity.sql`，创建 11 张业务表、索引、触发器和存储过程。自动化测试使用隔离 SQLite，由各模块 `src/model.py` 共享的 SQLAlchemy Base 创建表。修改结构时同步[数据库设计](../docs/数据库设计.md)、模型和 SQL，在 `sql/migration/` 提供保留数据的显式迁移脚本。旧版七表库按[存储说明](moudles_common/info.md)迁移。
 - 密码仅保存哈希。使用请求级 SQLAlchemy Session，正常提交，失败回滚，并在请求结束时释放资源。
 
 ## 配置与运行

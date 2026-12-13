@@ -8,6 +8,6 @@
 
 `build_digest_objects` 输入运行中任务、全部候选文章及选中结果，调用 `build_digest_item`，返回 Digest 与排序条目。DigestItem 保留生成时标题、链接、摘要、模式、理由、评分及位置。DigestGeneration 聚合任务、清单、候选文章、条目和逐源结果。
 
-`DigestService.save_digest` 使用 Digest.id 保存 DigestRecord；payload 包含公开结果及 version=1 的私有 generation 快照，供下一步数据库拆表使用。Converter 按白名单输出 API，不暴露内部快照；旧清单仍可读取。当前没有新增独立表、任务队列或失败任务查询；生成失败任务只在请求中标记，保存失败返回 503 并回滚。
+`DigestService.save_digest` 以一次事务保存 GenerationTask、TaskSource、全部候选 Article、Digest 和入选 DigestItem。配置或订阅删除时关联置空，快照保留。列表按条目计数，详情按请求顺序及展示位置恢复，仅返回公开字段。删除本人清单时一并删除其任务、来源、文章和条目，保留独立阅读记录。生成失败任务只在请求中标记，保存失败返回 503 并回滚。旧清单需按[存储说明](../moudles_common/info.md)迁移。
 
 测试覆盖选择顺序、空结果、模型回退、来源与 Agent 归属、快照隔离、历史读取及保存失败。演示数据为模块根 demo.xml；只用于演示，不代表实时新闻。详见 [API 约定](../moudles_common/api.md)。

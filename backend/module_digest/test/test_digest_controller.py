@@ -1,7 +1,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from module_digest import DigestRecord
+from module_digest import Digest
 from moudles_common.test.workspace_fixture import WorkspaceTestCase, call
 
 
@@ -21,4 +21,4 @@ class ModuleDigestTests(WorkspaceTestCase):
         self.assertEqual(guest.status_code, 200)
         self.assertNotIn("id", guest.json)
         with Session(self.app.extensions["sight_engine"]) as db:
-            self.assertEqual(db.scalar(select(func.count()).select_from(DigestRecord)), 1)
+            self.assertEqual(db.scalar(select(func.count()).select_from(Digest)), 1)

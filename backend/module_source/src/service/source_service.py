@@ -1,5 +1,3 @@
-import hashlib
-
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
@@ -22,7 +20,6 @@ class SourceService(BaseService):
             user_id=user_id,
             name=name,
             url=normalized_url,
-            url_hash=hashlib.sha256(normalized_url.encode()).hexdigest(),
         )
         self.db.add(row)
         return self._save_source(row)
@@ -31,7 +28,6 @@ class SourceService(BaseService):
         row = self._owned(RssSource, user_id, source_id)
         row.name = name
         row.url = normalized_url
-        row.url_hash = hashlib.sha256(normalized_url.encode()).hexdigest()
         return self._save_source(row)
 
     def _save_source(self, row: RssSource) -> dict:
