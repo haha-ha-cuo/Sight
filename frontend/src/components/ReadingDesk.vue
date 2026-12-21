@@ -345,13 +345,15 @@ defineExpose({ restore, forgetConversation, showNews })
         <div class="composer-actions">
           <span class="mode-label"><SightIcon name="chat" />{{ t('提问') }}</span>
           <button type="button" class="text-button" :disabled="sending" @click="useSources"><SightIcon name="rss" />{{ t('全部订阅') }}</button>
-          <label v-if="!current && agents.length" class="composer-agent">
-            <select v-model="agentId" :disabled="sending" :aria-label="t('选择 Agent')">
-              <option v-for="agent in agents" :key="agent.id" :value="agent.id">{{ agent.name }}</option>
-            </select>
-          </label>
-          <button v-else-if="!auth.user" class="text-button composer-agent" type="button" @click="emit('login')">{{ t('登录') }}</button>
-          <button type="submit" class="send-button" :aria-label="t('发送')" :disabled="sending || !question.trim()"><SightIcon name="send" /></button>
+          <div class="composer-submit">
+            <label v-if="!current && agents.length" class="composer-agent">
+              <select v-model="agentId" :disabled="sending" :aria-label="t('选择 Agent')">
+                <option v-for="agent in agents" :key="agent.id" :value="agent.id">{{ agent.name }}</option>
+              </select>
+            </label>
+            <button v-else-if="!auth.user" class="text-button composer-agent" type="button" @click="emit('login')">{{ t('登录') }}</button>
+            <button type="submit" class="send-button" :aria-label="t('发送')" :disabled="sending || !question.trim()"><SightIcon name="send" /></button>
+          </div>
         </div>
       </form>
     </section>
