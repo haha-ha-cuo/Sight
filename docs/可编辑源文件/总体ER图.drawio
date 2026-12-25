@@ -1,0 +1,755 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron">
+  <diagram id="sight-er" name="总体ER图">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="4400" pageHeight="2040" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Message-to-Message-attr-1" parent="1" edge="1" source="Message" target="Message-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Message-to-Message-attr-2" parent="1" edge="1" source="Message" target="Message-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Message-to-Message-attr-3" parent="1" edge="1" source="Message" target="Message-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Message-to-Message-attr-4" parent="1" edge="1" source="Message" target="Message-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Message-to-Message-attr-5" parent="1" edge="1" source="Message" target="Message-attr-5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-Conversation-attr-1" parent="1" edge="1" source="Conversation" target="Conversation-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-Conversation-attr-2" parent="1" edge="1" source="Conversation" target="Conversation-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-Conversation-attr-3" parent="1" edge="1" source="Conversation" target="Conversation-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-Conversation-attr-4" parent="1" edge="1" source="Conversation" target="Conversation-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-Conversation-attr-5" parent="1" edge="1" source="Conversation" target="Conversation-attr-5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-Conversation-attr-6" parent="1" edge="1" source="Conversation" target="Conversation-attr-6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-Conversation-attr-7" parent="1" edge="1" source="Conversation" target="Conversation-attr-7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-Conversation-attr-8" parent="1" edge="1" source="Conversation" target="Conversation-attr-8" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-Conversation-attr-9" parent="1" edge="1" source="Conversation" target="Conversation-attr-9" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-User-attr-1" parent="1" edge="1" source="User" target="User-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-User-attr-2" parent="1" edge="1" source="User" target="User-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-User-attr-3" parent="1" edge="1" source="User" target="User-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-User-attr-4" parent="1" edge="1" source="User" target="User-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="RssSource-to-RssSource-attr-1" parent="1" edge="1" source="RssSource" target="RssSource-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="RssSource-to-RssSource-attr-2" parent="1" edge="1" source="RssSource" target="RssSource-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="RssSource-to-RssSource-attr-3" parent="1" edge="1" source="RssSource" target="RssSource-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="RssSource-to-RssSource-attr-4" parent="1" edge="1" source="RssSource" target="RssSource-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="AgentProfile-to-AgentProfile-attr-1" parent="1" edge="1" source="AgentProfile" target="AgentProfile-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="AgentProfile-to-AgentProfile-attr-2" parent="1" edge="1" source="AgentProfile" target="AgentProfile-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="AgentProfile-to-AgentProfile-attr-3" parent="1" edge="1" source="AgentProfile" target="AgentProfile-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="AgentProfile-to-AgentProfile-attr-4" parent="1" edge="1" source="AgentProfile" target="AgentProfile-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="AgentProfile-to-AgentProfile-attr-5" parent="1" edge="1" source="AgentProfile" target="AgentProfile-attr-5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="AgentProfile-to-AgentProfile-attr-6" parent="1" edge="1" source="AgentProfile" target="AgentProfile-attr-6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="ReadingRecord-to-ReadingRecord-attr-1" parent="1" edge="1" source="ReadingRecord" target="ReadingRecord-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="ReadingRecord-to-ReadingRecord-attr-2" parent="1" edge="1" source="ReadingRecord" target="ReadingRecord-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="ReadingRecord-to-ReadingRecord-attr-3" parent="1" edge="1" source="ReadingRecord" target="ReadingRecord-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="ReadingRecord-to-ReadingRecord-attr-4" parent="1" edge="1" source="ReadingRecord" target="ReadingRecord-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="ReadingRecord-to-ReadingRecord-attr-5" parent="1" edge="1" source="ReadingRecord" target="ReadingRecord-attr-5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Digest-to-Digest-attr-1" parent="1" edge="1" source="Digest" target="Digest-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Digest-to-Digest-attr-2" parent="1" edge="1" source="Digest" target="Digest-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Digest-to-Digest-attr-3" parent="1" edge="1" source="Digest" target="Digest-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Digest-to-Digest-attr-4" parent="1" edge="1" source="Digest" target="Digest-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Digest-to-Digest-attr-5" parent="1" edge="1" source="Digest" target="Digest-attr-5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Digest-to-Digest-attr-6" parent="1" edge="1" source="Digest" target="Digest-attr-6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-DigestItem-attr-1" parent="1" edge="1" source="DigestItem" target="DigestItem-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-DigestItem-attr-2" parent="1" edge="1" source="DigestItem" target="DigestItem-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-DigestItem-attr-3" parent="1" edge="1" source="DigestItem" target="DigestItem-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-DigestItem-attr-4" parent="1" edge="1" source="DigestItem" target="DigestItem-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-DigestItem-attr-5" parent="1" edge="1" source="DigestItem" target="DigestItem-attr-5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=0.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-DigestItem-attr-6" parent="1" edge="1" source="DigestItem" target="DigestItem-attr-6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-DigestItem-attr-7" parent="1" edge="1" source="DigestItem" target="DigestItem-attr-7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-DigestItem-attr-8" parent="1" edge="1" source="DigestItem" target="DigestItem-attr-8" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-Article-attr-1" parent="1" edge="1" source="Article" target="Article-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=1.0;exitY=0.5;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-Article-attr-2" parent="1" edge="1" source="Article" target="Article-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=1.0;exitY=0.5;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-Article-attr-3" parent="1" edge="1" source="Article" target="Article-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=1.0;exitY=0.5;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-Article-attr-4" parent="1" edge="1" source="Article" target="Article-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=1.0;exitY=0.5;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-Article-attr-5" parent="1" edge="1" source="Article" target="Article-attr-5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=1.0;exitY=0.5;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-Article-attr-6" parent="1" edge="1" source="Article" target="Article-attr-6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=1.0;exitY=0.5;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-Article-attr-7" parent="1" edge="1" source="Article" target="Article-attr-7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=1.0;exitY=0.5;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-Article-attr-8" parent="1" edge="1" source="Article" target="Article-attr-8" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=1.0;exitY=0.5;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-1" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-2" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-3" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-4" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-5" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-6" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-7" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-8" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-8" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-9" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-9" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-10" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-10" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-11" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-11" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-12" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-12" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-13" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-13" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-GenerationTask-attr-14" parent="1" edge="1" source="GenerationTask" target="GenerationTask-attr-14" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TaskSource-to-TaskSource-attr-1" parent="1" edge="1" source="TaskSource" target="TaskSource-attr-1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TaskSource-to-TaskSource-attr-2" parent="1" edge="1" source="TaskSource" target="TaskSource-attr-2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TaskSource-to-TaskSource-attr-3" parent="1" edge="1" source="TaskSource" target="TaskSource-attr-3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TaskSource-to-TaskSource-attr-4" parent="1" edge="1" source="TaskSource" target="TaskSource-attr-4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TaskSource-to-TaskSource-attr-5" parent="1" edge="1" source="TaskSource" target="TaskSource-attr-5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TaskSource-to-TaskSource-attr-6" parent="1" edge="1" source="TaskSource" target="TaskSource-attr-6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TaskSource-to-TaskSource-attr-7" parent="1" edge="1" source="TaskSource" target="TaskSource-attr-7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0.5;exitY=1.0;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-rel-承载" parent="1" edge="1" source="Conversation" target="rel-承载" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Message-to-rel-承载" parent="1" edge="1" source="Message" target="rel-承载" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-rel-发起" parent="1" edge="1" source="User" target="rel-发起" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-rel-发起" parent="1" edge="1" source="Conversation" target="rel-发起" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="AgentProfile-to-rel-引用" parent="1" edge="1" source="AgentProfile" target="rel-引用" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Conversation-to-rel-引用" parent="1" edge="1" source="Conversation" target="rel-引用" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-rel-拥有" parent="1" edge="1" source="User" target="rel-拥有" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="AgentProfile-to-rel-拥有" parent="1" edge="1" source="AgentProfile" target="rel-拥有" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="AgentProfile-to-rel-关联" parent="1" edge="1" source="AgentProfile" target="rel-关联" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-rel-关联" parent="1" edge="1" source="GenerationTask" target="rel-关联" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-rel-提交" parent="1" edge="1" source="User" target="rel-提交" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-rel-提交" parent="1" edge="1" source="GenerationTask" target="rel-提交" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-rel-订阅" parent="1" edge="1" source="User" target="rel-订阅" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="RssSource-to-rel-订阅" parent="1" edge="1" source="RssSource" target="rel-订阅" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-rel-产生" parent="1" edge="1" source="User" target="rel-产生" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="ReadingRecord-to-rel-产生" parent="1" edge="1" source="ReadingRecord" target="rel-产生" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="User-to-rel-保存" parent="1" edge="1" source="User" target="rel-保存" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Digest-to-rel-保存" parent="1" edge="1" source="Digest" target="rel-保存" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-rel-产出" parent="1" edge="1" source="GenerationTask" target="rel-产出" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Digest-to-rel-产出" parent="1" edge="1" source="Digest" target="rel-产出" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;exitX=0;exitY=1;exitPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Digest-to-rel-包含" parent="1" edge="1" source="Digest" target="rel-包含" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-rel-包含" parent="1" edge="1" source="DigestItem" target="rel-包含" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-rel-入选" parent="1" edge="1" source="Article" target="rel-入选" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="DigestItem-to-rel-入选" parent="1" edge="1" source="DigestItem" target="rel-入选" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-rel-打开" parent="1" edge="1" source="Article" target="rel-打开" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="ReadingRecord-to-rel-打开" parent="1" edge="1" source="ReadingRecord" target="rel-打开" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="RssSource-to-rel-收录" parent="1" edge="1" source="RssSource" target="rel-收录" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-rel-收录" parent="1" edge="1" source="Article" target="rel-收录" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-rel-采集" parent="1" edge="1" source="GenerationTask" target="rel-采集" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Article-to-rel-采集" parent="1" edge="1" source="Article" target="rel-采集" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="RssSource-to-rel-对应" parent="1" edge="1" source="RssSource" target="rel-对应" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TaskSource-to-rel-对应" parent="1" edge="1" source="TaskSource" target="rel-对应" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="GenerationTask-to-rel-使用" parent="1" edge="1" source="GenerationTask" target="rel-使用" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TaskSource-to-rel-使用" parent="1" edge="1" source="TaskSource" target="rel-使用" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#202020;strokeWidth=1.9;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Message" parent="1" vertex="1" value="消息" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="219.0" y="281.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="Conversation" parent="1" vertex="1" value="会话" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="844.0" y="281.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="User" parent="1" vertex="1" value="用户" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1674.0" y="281.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="RssSource" parent="1" vertex="1" value="订阅源" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="4064.0" y="281.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="AgentProfile" parent="1" vertex="1" value="智能体配置" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="844.0" y="991.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="ReadingRecord" parent="1" vertex="1" value="阅读记录" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2544.0" y="641.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="Digest" parent="1" vertex="1" value="筛选清单" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2274.0" y="991.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="DigestItem" parent="1" vertex="1" value="清单条目" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2944.0" y="991.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="Article" parent="1" vertex="1" value="文章" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3524.0" y="991.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="GenerationTask" parent="1" vertex="1" value="生成任务" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1674.0" y="1591.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="TaskSource" parent="1" vertex="1" value="任务来源" style="rectangle;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=32;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="4064.0" y="1591.0" width="212" height="78" />
+        </mxCell>
+        <mxCell id="Message-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;消息编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="59.0" y="519.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Message-attr-2" parent="1" vertex="1" value="会话内序号" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="217.0" y="519.0" width="170" height="66" />
+        </mxCell>
+        <mxCell id="Message-attr-3" parent="1" vertex="1" value="角色" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="403.0" y="519.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Message-attr-4" parent="1" vertex="1" value="消息内容" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="561.0" y="519.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Message-attr-5" parent="1" vertex="1" value="发送时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="719.0" y="519.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Conversation-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;会话编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="57.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Conversation-attr-2" parent="1" vertex="1" value="会话标题" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="215.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Conversation-attr-3" parent="1" vertex="1" value="配置名称快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="373.0" y="37.0" width="198" height="66" />
+        </mxCell>
+        <mxCell id="Conversation-attr-4" parent="1" vertex="1" value="供应商快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="587.0" y="37.0" width="170" height="66" />
+        </mxCell>
+        <mxCell id="Conversation-attr-5" parent="1" vertex="1" value="模型快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="773.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Conversation-attr-6" parent="1" vertex="1" value="系统提示词快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="931.0" y="37.0" width="226" height="66" />
+        </mxCell>
+        <mxCell id="Conversation-attr-7" parent="1" vertex="1" value="并发版本" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1173.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Conversation-attr-8" parent="1" vertex="1" value="创建时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1331.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Conversation-attr-9" parent="1" vertex="1" value="更新时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1489.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="User-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;用户编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="1682.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="User-attr-2" parent="1" vertex="1" value="用户名" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1840.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="User-attr-3" parent="1" vertex="1" value="密码哈希" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1998.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="User-attr-4" parent="1" vertex="1" value="注册时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2156.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="RssSource-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;订阅编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="3592.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="RssSource-attr-2" parent="1" vertex="1" value="订阅名称" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3750.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="RssSource-attr-3" parent="1" vertex="1" value="订阅地址" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3908.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="RssSource-attr-4" parent="1" vertex="1" value="创建时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="4066.0" y="37.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="AgentProfile-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;配置编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="151.0" y="1257.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="AgentProfile-attr-2" parent="1" vertex="1" value="配置名称" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="309.0" y="1257.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="AgentProfile-attr-3" parent="1" vertex="1" value="模型供应商" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="467.0" y="1257.0" width="170" height="66" />
+        </mxCell>
+        <mxCell id="AgentProfile-attr-4" parent="1" vertex="1" value="模型名称" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="653.0" y="1257.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="AgentProfile-attr-5" parent="1" vertex="1" value="系统提示词" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="811.0" y="1257.0" width="170" height="66" />
+        </mxCell>
+        <mxCell id="AgentProfile-attr-6" parent="1" vertex="1" value="创建时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="997.0" y="1257.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="ReadingRecord-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;记录编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="2415.0" y="447.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="ReadingRecord-attr-2" parent="1" vertex="1" value="标题快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2573.0" y="447.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="ReadingRecord-attr-3" parent="1" vertex="1" value="原文地址" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2731.0" y="447.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="ReadingRecord-attr-4" parent="1" vertex="1" value="来源名称" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2889.0" y="447.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="ReadingRecord-attr-5" parent="1" vertex="1" value="最近打开时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3047.0" y="447.0" width="198" height="66" />
+        </mxCell>
+        <mxCell id="Digest-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;清单编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="2134.0" y="1217.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Digest-attr-2" parent="1" vertex="1" value="清单标题" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2292.0" y="1217.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Digest-attr-3" parent="1" vertex="1" value="清单概览" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2450.0" y="1217.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Digest-attr-4" parent="1" vertex="1" value="实际模式" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2608.0" y="1217.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Digest-attr-5" parent="1" vertex="1" value="示例标记" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2766.0" y="1217.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Digest-attr-6" parent="1" vertex="1" value="生成时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2924.0" y="1217.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="DigestItem-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;条目编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="2543.0" y="798.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="DigestItem-attr-2" parent="1" vertex="1" value="标题快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2701.0" y="798.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="DigestItem-attr-3" parent="1" vertex="1" value="链接快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2859.0" y="798.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="DigestItem-attr-4" parent="1" vertex="1" value="摘要" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3017.0" y="798.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="DigestItem-attr-5" parent="1" vertex="1" value="摘要类型" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3175.0" y="798.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="DigestItem-attr-6" parent="1" vertex="1" value="入选理由" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3087.0" y="1217.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="DigestItem-attr-7" parent="1" vertex="1" value="相关性评分" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3245.0" y="1217.0" width="170" height="66" />
+        </mxCell>
+        <mxCell id="DigestItem-attr-8" parent="1" vertex="1" value="展示位置" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3431.0" y="1217.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Article-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;文章编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="3932.0" y="682.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Article-attr-2" parent="1" vertex="1" value="标题" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3932.0" y="772.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Article-attr-3" parent="1" vertex="1" value="原文地址" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3932.0" y="862.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Article-attr-4" parent="1" vertex="1" value="来源名称" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3932.0" y="952.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Article-attr-5" parent="1" vertex="1" value="来源地址" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3932.0" y="1042.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Article-attr-6" parent="1" vertex="1" value="发布时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3932.0" y="1132.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Article-attr-7" parent="1" vertex="1" value="订阅摘要" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3932.0" y="1222.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="Article-attr-8" parent="1" vertex="1" value="采集时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3932.0" y="1312.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;任务编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="328.0" y="1791.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-2" parent="1" vertex="1" value="阅读需求" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="486.0" y="1826.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-3" parent="1" vertex="1" value="清单上限" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="644.0" y="1856.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-4" parent="1" vertex="1" value="请求模式" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="802.0" y="1881.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-5" parent="1" vertex="1" value="示例标记" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="960.0" y="1900.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-6" parent="1" vertex="1" value="配置名称快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1118.0" y="1916.0" width="198" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-7" parent="1" vertex="1" value="供应商快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1332.0" y="1924.0" width="170" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-8" parent="1" vertex="1" value="模型快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1518.0" y="1924.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-9" parent="1" vertex="1" value="系统提示词快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1676.0" y="1917.0" width="226" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-10" parent="1" vertex="1" value="任务状态" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1918.0" y="1900.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-11" parent="1" vertex="1" value="警告信息" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2076.0" y="1881.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-12" parent="1" vertex="1" value="开始时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2234.0" y="1856.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-13" parent="1" vertex="1" value="结束时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2392.0" y="1826.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="GenerationTask-attr-14" parent="1" vertex="1" value="创建时间" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2550.0" y="1791.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="TaskSource-attr-1" parent="1" vertex="1" value="&lt;span style=&quot;text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;&quot;&gt;来源记录编号&lt;/span&gt;" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=1;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;spacingBottom=3;">
+          <mxGeometry as="geometry" x="2999.0" y="1867.0" width="198" height="66" />
+        </mxCell>
+        <mxCell id="TaskSource-attr-2" parent="1" vertex="1" value="请求顺序" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3213.0" y="1902.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="TaskSource-attr-3" parent="1" vertex="1" value="源名称快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3371.0" y="1920.0" width="170" height="66" />
+        </mxCell>
+        <mxCell id="TaskSource-attr-4" parent="1" vertex="1" value="源地址快照" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3557.0" y="1925.0" width="170" height="66" />
+        </mxCell>
+        <mxCell id="TaskSource-attr-5" parent="1" vertex="1" value="采集结果" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3743.0" y="1916.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="TaskSource-attr-6" parent="1" vertex="1" value="采集条数" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3901.0" y="1896.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="TaskSource-attr-7" parent="1" vertex="1" value="错误说明" style="ellipse;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=24;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="4059.0" y="1866.0" width="142" height="66" />
+        </mxCell>
+        <mxCell id="rel-承载" parent="1" vertex="1" value="承载" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="551.0" y="275.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-承载-Conversation" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="769.0" y="276.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-承载-Message" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="469.0" y="276.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-发起" parent="1" vertex="1" value="发起" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1278.0" y="275.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-发起-User" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1600.0" y="276.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-发起-Conversation" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1094.0" y="276.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-引用" parent="1" vertex="1" value="引用" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="863.0" y="635.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-引用-AgentProfile" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="960.0" y="918.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-引用-Conversation" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="960.0" y="392.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-拥有" parent="1" vertex="1" value="拥有" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1278.0" y="630.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-拥有-User" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1675.0" y="409.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-拥有-AgentProfile" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1077.0" y="923.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-关联" parent="1" vertex="1" value="关联" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1278.0" y="1285.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-关联-AgentProfile" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1074.0" y="1087.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-关联-GenerationTask" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1622.0" y="1475.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-提交" parent="1" vertex="1" value="提交" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1693.0" y="985.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-提交-User" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1733.0" y="401.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-提交-GenerationTask" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1733.0" y="1510.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-订阅" parent="1" vertex="1" value="订阅" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2888.0" y="275.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-订阅-User" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1927.0" y="276.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-订阅-RssSource" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3982.0" y="276.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-产生" parent="1" vertex="1" value="产生" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2128.0" y="455.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-产生-User" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1922.0" y="335.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-产生-ReadingRecord" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2472.0" y="618.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-保存" parent="1" vertex="1" value="保存" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1993.0" y="630.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-保存-User" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1884.0" y="400.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-保存-Digest" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2312.0" y="914.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-产出" parent="1" vertex="1" value="产出" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1863.0" y="1235.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-产出-GenerationTask" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1852.0" y="1490.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-产出-Digest" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2112.0" y="1100.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-包含" parent="1" vertex="1" value="包含" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2628.0" y="985.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-包含-Digest" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2514.0" y="986.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-包含-DigestItem" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2880.0" y="986.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-入选" parent="1" vertex="1" value="入选" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3253.0" y="985.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-入选-Article" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3464.0" y="986.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-入选-DigestItem" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3180.0" y="986.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-打开" parent="1" vertex="1" value="打开" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3243.0" y="635.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-打开-Article" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3560.0" y="894.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-打开-ReadingRecord" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2794.0" y="636.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-收录" parent="1" vertex="1" value="收录" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3543.0" y="545.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-收录-RssSource" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3998.0" y="344.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-收录-Article" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3640.0" y="918.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-采集" parent="1" vertex="1" value="采集" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3543.0" y="1395.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-采集-GenerationTask" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1942.0" y="1567.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-采集-Article" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3632.0" y="1104.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-对应" parent="1" vertex="1" value="对应" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="4083.0" y="985.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-对应-RssSource" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="4180.0" y="401.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-对应-TaskSource" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="4180.0" y="1510.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-使用" parent="1" vertex="1" value="使用" style="rhombus;fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=1.9;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Songti SC, SimSun, serif;fontSize=27;fontStyle=0;fontColor=#101010;">
+          <mxGeometry as="geometry" x="2888.0" y="1585.0" width="174" height="90" />
+        </mxCell>
+        <mxCell id="rel-使用-GenerationTask" parent="1" vertex="1" value="1" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="1942.0" y="1635.0" width="36" height="40" />
+        </mxCell>
+        <mxCell id="rel-使用-TaskSource" parent="1" vertex="1" value="N" style="text;fillColor=none;strokeColor=none;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#101010;">
+          <mxGeometry as="geometry" x="3982.0" y="1586.0" width="36" height="40" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
